@@ -1,6 +1,36 @@
 ---
 title: "Introduction"
 ---
+## Problem Framing
+
+I was a commuter during my second year at UBC, and had a Work Learn position where the shift began at 7 AM, so the 6:12 AM Route 25 bus was the most optimal for me to catch. However, I noticed that the bus arrived rather inconsistently, sometimes arriving early and sometimes arriving late. This made it difficult to plan when to leave my house, as I would either arrive too early or risk missing the bus. Therefore, I began to collect data on the arrival times of the 6:12 AM bus and other operational and environmental variables to better understand what impacts the arrival time of this bus and to better predict when to leave my house.
+
+Based on the data collected, this analysis investigates 6 primary research questions:
+
+::: {.callout-note icon="false" title="Primary Research Questions"}
+<p style="margin-bottom: 0.4rem;">Does the arrival delay of the Route 25 bus to UBC (scheduled at <strong>6:12 AM</strong> at the nearest stop to my house) vary depending on:</p>
+1. Whether it was a **clear or rainy day**
+2. Whether there was a **trainee driver** or not
+3. The **timeliness of arrival** of the bus prior
+4. The **number of people** on the bus at arrival
+5. The **day of the week**
+6. The **semester**
+:::
+
+## Context
+
+| Component | Details |
+| :--- | :--- |
+| **Who** | Personally collected by me |
+| **What** | Arrival times of the Route 25 bus at the scheduled **6:12 AM** slot |
+| **When** | September 2025 – April 2026 |
+| **Where** | The closest bus stop to my house in the direction of UBC |
+| **Why** | To identify which variables significantly affect arrival times for this slot and better predict when to leave my house |
+| **How** | Manually logged in the Apple Notes app the moment the bus came to a complete stop |
+
+::: {.callout-tip icon="false" title="Project Goal"}
+Evaluate how operational and environmental factors affect the 6:12 AM Route 25 bus arrival time to better predict when to leave my house.
+:::
 
 ::: {.callout-note collapse="true" title="Preview Dataset"}
 ```{r}

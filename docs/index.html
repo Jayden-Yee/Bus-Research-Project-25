@@ -189,8 +189,15 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#problem-framing" id="toc-problem-framing" class="nav-link active" data-scroll-target="#problem-framing">Problem Framing</a></li>
+  <li><a href="#context" id="toc-context" class="nav-link" data-scroll-target="#context">Context</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -214,8 +221,89 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<section id="problem-framing" class="level2">
+<h2 class="anchored" data-anchor-id="problem-framing">Problem Framing</h2>
+<p>I was a commuter during my second year at UBC, and had a Work Learn position where the shift began at 7 AM, so the 6:12 AM Route 25 bus was the most optimal for me to catch. However, I noticed that the bus arrived rather inconsistently, sometimes arriving early and sometimes arriving late. This made it difficult to plan when to leave my house, as I would either arrive too early or risk missing the bus. Therefore, I began to collect data on the arrival times of the 6:12 AM bus and other operational and environmental variables to better understand what impacts the arrival time of this bus and to better predict when to leave my house.</p>
+<p>Based on the data collected, this analysis investigates 6 primary research questions:</p>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Primary Research Questions
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p style="margin-bottom: 0.4rem;">
+Does the arrival delay of the Route 25 bus to UBC (scheduled at <strong>6:12 AM</strong> at the nearest stop to my house) vary depending on:
+</p>
+<ol type="1">
+<li>Whether it was a <strong>clear or rainy day</strong></li>
+<li>Whether there was a <strong>trainee driver</strong> or not</li>
+<li>The <strong>timeliness of arrival</strong> of the bus prior</li>
+<li>The <strong>number of people</strong> on the bus at arrival</li>
+<li>The <strong>day of the week</strong></li>
+<li>The <strong>semester</strong></li>
+</ol>
+</div>
+</div>
+</section>
+<section id="context" class="level2">
+<h2 class="anchored" data-anchor-id="context">Context</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Component</th>
+<th style="text-align: left;">Details</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Who</strong></td>
+<td style="text-align: left;">Personally collected by me</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>What</strong></td>
+<td style="text-align: left;">Arrival times of the Route 25 bus at the scheduled <strong>6:12 AM</strong> slot</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>When</strong></td>
+<td style="text-align: left;">September 2025 – April 2026</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Where</strong></td>
+<td style="text-align: left;">The closest bus stop to my house in the direction of UBC</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Why</strong></td>
+<td style="text-align: left;">To identify which variables significantly affect arrival times for this slot and better predict when to leave my house</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>How</strong></td>
+<td style="text-align: left;">Manually logged in the Apple Notes app the moment the bus came to a complete stop</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-tip no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Project Goal
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Evaluate how operational and environmental factors affect the 6:12 AM Route 25 bus arrival time to better predict when to leave my house.</p>
+</div>
+</div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -224,7 +312,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="cell">
 <div class="cell-output-display">
@@ -361,6 +449,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 
 
+</section>
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

@@ -186,7 +186,7 @@
     "href": "index.html",
     "title": "Introduction",
     "section": "",
-    "text": "NotePreview Dataset\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\narrival_time\ndelay_minutes\nweather\ntrainee_driver\nprevious_bus\nnum_people\nday_of_week\nsemester\n\n\n\n\n06:20:00\n8\nclear\nyes\ncancelled\nNA\nNA\nfirst\n\n\n06:14:00\n2\nclear\nyes\nearly\nNA\nNA\nfirst\n\n\n06:12:00\n0\nraining\nno\nlate\nNA\nNA\nfirst\n\n\n06:13:00\n1\nclear\nyes\non time\nNA\nNA\nfirst\n\n\n06:11:00\n-1\nclear\nno\non time\n31\nWednesday\nsecond\n\n\n06:10:00\n-2\nclear\nno\non time\n29\nThursday\nsecond\n\n\n06:10:00\n-2\nlight rain\nno\non time\nNA\nMonday\nsecond\n\n\n06:11:00\n-1\nclear\nno\non time\n27\nWednesday\nsecond\n\n\n06:09:00\n-3\nclear\nno\non time\n18\nWednesday\nsecond\n\n\n06:09:00\n-3\nclear\nno\nlate\n20\nThursday\nsecond\n\n\n\n\n\n\n\n\n\n\n\n Back to top",
+    "text": "I was a commuter during my second year at UBC, and had a Work Learn position where the shift began at 7 AM, so the 6:12 AM Route 25 bus was the most optimal for me to catch. However, I noticed that the bus arrived rather inconsistently, sometimes arriving early and sometimes arriving late. This made it difficult to plan when to leave my house, as I would either arrive too early or risk missing the bus. Therefore, I began to collect data on the arrival times of the 6:12 AM bus and other operational and environmental variables to better understand what impacts the arrival time of this bus and to better predict when to leave my house.\nBased on the data collected, this analysis investigates 6 primary research questions:\n\n\n\n\n\n\nNotePrimary Research Questions\n\n\n\n\nDoes the arrival delay of the Route 25 bus to UBC (scheduled at 6:12 AM at the nearest stop to my house) vary depending on:\n\n\nWhether it was a clear or rainy day\nWhether there was a trainee driver or not\nThe timeliness of arrival of the bus prior\nThe number of people on the bus at arrival\nThe day of the week\nThe semester",
     "crumbs": [
       "Introduction"
     ]
@@ -229,6 +229,36 @@
     "text": "Back to top",
     "crumbs": [
       "References"
+    ]
+  },
+  {
+    "objectID": "index.html#problem-framing-and-context",
+    "href": "index.html#problem-framing-and-context",
+    "title": "Introduction",
+    "section": "Problem Framing and Context",
+    "text": "Problem Framing and Context\n\n\n\n\n\n\n\nComponent\nDetails\n\n\n\n\nWho\nPersonally collected by me\n\n\nWhat\nArrival times of the Route 25 bus at the scheduled 6:12 AM slot\n\n\nWhen\nSeptember 2025 – April 2026\n\n\nWhere\nThe closest bus stop to my house in the direction of UBC\n\n\nWhy\nTo identify which variables significantly affect arrival times for this slot and better predict when to leave my house\n\n\nHow\nManually logged in the Apple Notes app the moment the bus came to a complete stop\n\n\n\n\n\n\n\n\n\nTipProject Goal\n\n\n\nEvaluate how operational and environmental factors affect the 6:12 AM Route 25 bus arrival time to better predict when to leave my house.\n\n\n\n\n\n\n\n\nNotePreview Dataset\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\narrival_time\ndelay_minutes\nweather\ntrainee_driver\nprevious_bus\nnum_people\nday_of_week\nsemester\n\n\n\n\n06:20:00\n8\nclear\nyes\ncancelled\nNA\nNA\nfirst\n\n\n06:14:00\n2\nclear\nyes\nearly\nNA\nNA\nfirst\n\n\n06:12:00\n0\nraining\nno\nlate\nNA\nNA\nfirst\n\n\n06:13:00\n1\nclear\nyes\non time\nNA\nNA\nfirst\n\n\n06:11:00\n-1\nclear\nno\non time\n31\nWednesday\nsecond\n\n\n06:10:00\n-2\nclear\nno\non time\n29\nThursday\nsecond\n\n\n06:10:00\n-2\nlight rain\nno\non time\nNA\nMonday\nsecond\n\n\n06:11:00\n-1\nclear\nno\non time\n27\nWednesday\nsecond\n\n\n06:09:00\n-3\nclear\nno\non time\n18\nWednesday\nsecond\n\n\n06:09:00\n-3\nclear\nno\nlate\n20\nThursday\nsecond",
+    "crumbs": [
+      "Introduction"
+    ]
+  },
+  {
+    "objectID": "index.html#problem-framing",
+    "href": "index.html#problem-framing",
+    "title": "Introduction",
+    "section": "",
+    "text": "I was a commuter during my second year at UBC, and had a Work Learn position where the shift began at 7 AM, so the 6:12 AM Route 25 bus was the most optimal for me to catch. However, I noticed that the bus arrived rather inconsistently, sometimes arriving early and sometimes arriving late. This made it difficult to plan when to leave my house, as I would either arrive too early or risk missing the bus. Therefore, I began to collect data on the arrival times of the 6:12 AM bus and other operational and environmental variables to better understand what impacts the arrival time of this bus and to better predict when to leave my house.\nBased on the data collected, this analysis investigates 6 primary research questions:\n\n\n\n\n\n\nNotePrimary Research Questions\n\n\n\n\nDoes the arrival delay of the Route 25 bus to UBC (scheduled at 6:12 AM at the nearest stop to my house) vary depending on:\n\n\nWhether it was a clear or rainy day\nWhether there was a trainee driver or not\nThe timeliness of arrival of the bus prior\nThe number of people on the bus at arrival\nThe day of the week\nThe semester",
+    "crumbs": [
+      "Introduction"
+    ]
+  },
+  {
+    "objectID": "index.html#context",
+    "href": "index.html#context",
+    "title": "Introduction",
+    "section": "Context",
+    "text": "Context\n\n\n\n\n\n\n\nComponent\nDetails\n\n\n\n\nWho\nPersonally collected by me\n\n\nWhat\nArrival times of the Route 25 bus at the scheduled 6:12 AM slot\n\n\nWhen\nSeptember 2025 – April 2026\n\n\nWhere\nThe closest bus stop to my house in the direction of UBC\n\n\nWhy\nTo identify which variables significantly affect arrival times for this slot and better predict when to leave my house\n\n\nHow\nManually logged in the Apple Notes app the moment the bus came to a complete stop\n\n\n\n\n\n\n\n\n\nTipProject Goal\n\n\n\nEvaluate how operational and environmental factors affect the 6:12 AM Route 25 bus arrival time to better predict when to leave my house.\n\n\n\n\n\n\n\n\nNotePreview Dataset\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\narrival_time\ndelay_minutes\nweather\ntrainee_driver\nprevious_bus\nnum_people\nday_of_week\nsemester\n\n\n\n\n06:20:00\n8\nclear\nyes\ncancelled\nNA\nNA\nfirst\n\n\n06:14:00\n2\nclear\nyes\nearly\nNA\nNA\nfirst\n\n\n06:12:00\n0\nraining\nno\nlate\nNA\nNA\nfirst\n\n\n06:13:00\n1\nclear\nyes\non time\nNA\nNA\nfirst\n\n\n06:11:00\n-1\nclear\nno\non time\n31\nWednesday\nsecond\n\n\n06:10:00\n-2\nclear\nno\non time\n29\nThursday\nsecond\n\n\n06:10:00\n-2\nlight rain\nno\non time\nNA\nMonday\nsecond\n\n\n06:11:00\n-1\nclear\nno\non time\n27\nWednesday\nsecond\n\n\n06:09:00\n-3\nclear\nno\non time\n18\nWednesday\nsecond\n\n\n06:09:00\n-3\nclear\nno\nlate\n20\nThursday\nsecond",
+    "crumbs": [
+      "Introduction"
     ]
   }
 ]
