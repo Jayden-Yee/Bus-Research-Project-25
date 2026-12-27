@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Introduction – {{Project Title}}</title>
+<title>Introduction – Morning Bus Arrival Delay Analysis</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -36,6 +36,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
+<link href="./data_profiling.html" rel="next">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -74,14 +75,12 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
-<script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
-<script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
-<script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+<style>html{ scroll-behavior: smooth; }</style>
 
 
 </head>
 
-<body class="nav-sidebar docked fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -93,6 +92,9 @@ ul.task-list li input[type="checkbox"] {
         <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./index.html">Introduction</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
     </div>
   </nav>
 </header>
@@ -102,9 +104,14 @@ ul.task-list li input[type="checkbox"] {
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
-      <a href="./">{{Project Title}}</a> 
+      <a href="./">Morning Bus Arrival Delay Analysis</a> 
     </div>
       </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
@@ -116,27 +123,65 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-1-label">Findings</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Data Analysis</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
       <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./finding-01.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">{{Page 1 Title}}</span></a>
+  <a href="./data_profiling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Initial Data Profiling</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./data_cleaning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data Cleaning</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./EDA.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exploratory Data Analysis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Statistical Modelling</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./hypothesis_testing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Inference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./statistical_prediction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Prediction</span></a>
   </div>
 </li>
       </ul>
   </li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./conclusion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Conclusion</span></a>
+  </div>
+</li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./limitations.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">{{Project Limitations}}</span></a>
+ <span class="menu-text">Limitations</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./reference.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">{{References &amp; Sources}}</span></a>
+ <span class="menu-text">References</span></a>
   </div>
 </li>
     </ul>
@@ -144,7 +189,9 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
+    </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
@@ -167,79 +214,155 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>TODO: 2–3 sentences framing the “hook” (the top of the Martini stem). What does the raw/unfiltered data seem to say at first glance, and why is that first impression misleading or incomplete? This sets up the central tension your guided narrative will resolve before handing control over to the reader.</p>
-<p>TODO: 2–3 sentences describing what dataset you’re using and how the Martini Glass structure unfolds (e.g., “This project explores X to uncover Y, beginning with a tightly guided, author-driven walkthrough of key findings along the stem before opening up into an interactive exploration tool at the bowl where you can test your own questions”).</p>
-<section id="the-dataset" class="level2">
-<h2 class="anchored" data-anchor-id="the-dataset">The Dataset</h2>
-<p>TODO: 1 short paragraph. Where did this data come from, what does it capture, and over what scope/time window?</p>
-<p>TODO: List out the 2–4 attributes that matter most to your story, in the same style as below. Group them by theme if it helps (e.g.&nbsp;“Spatial attributes” vs.&nbsp;“Engineered/derived attributes”).</p>
-<p><strong>field_name_1:</strong> What it measures and why it matters to the story.</p>
-<p><strong>field_name_2:</strong> What it measures and why it matters to the story.</p>
-<p><strong>field_name_3:</strong> What it measures and why it matters to the story.</p>
-</section>
-<section id="dataset-information" class="level2">
-<h2 class="anchored" data-anchor-id="dataset-information">Dataset Information</h2>
-<p><strong>Dataset:</strong> TODO — dataset name</p>
-<p><strong>Source:</strong> TODO — organization/provider</p>
-<p><strong>URL:</strong> TODO — link to raw data</p>
-<p><strong>License:</strong> TODO</p>
-<p><strong>Date Accessed:</strong> TODO</p>
-<p><strong>Time Period:</strong> TODO</p>
-<p>TODO: List out all attributes in the dataset</p>
-<table class="caption-top table">
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Preview Dataset
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
 <colgroup>
-<col style="width: 23%">
-<col style="width: 23%">
-<col style="width: 23%">
-<col style="width: 29%">
+<col style="width: 13%">
+<col style="width: 14%">
+<col style="width: 11%">
+<col style="width: 15%">
+<col style="width: 13%">
+<col style="width: 11%">
+<col style="width: 12%">
+<col style="width: 9%">
 </colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: left;">Attribute Name</th>
-<th style="text-align: left;">Attribute Type</th>
-<th style="text-align: left;">Data Semantics</th>
-<th style="text-align: center;">Cardinality</th>
+<th style="text-align: left;">arrival_time</th>
+<th style="text-align: left;">delay_minutes</th>
+<th style="text-align: left;">weather</th>
+<th style="text-align: left;">trainee_driver</th>
+<th style="text-align: left;">previous_bus</th>
+<th style="text-align: left;">num_people</th>
+<th style="text-align: left;">day_of_week</th>
+<th style="text-align: left;">semester</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;"><strong>TODO</strong></td>
-<td style="text-align: left;">Quantitative / Categorical (Nominal/Ordinal)</td>
-<td style="text-align: left;">TODO description</td>
-<td style="text-align: center;">TODO</td>
+<td style="text-align: left;">06:20:00</td>
+<td style="text-align: left;">8</td>
+<td style="text-align: left;">clear</td>
+<td style="text-align: left;">yes</td>
+<td style="text-align: left;">cancelled</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">first</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><strong>TODO</strong></td>
-<td style="text-align: left;">Quantitative / Categorical (Nominal/Ordinal)</td>
-<td style="text-align: left;">TODO description</td>
-<td style="text-align: center;">TODO</td>
+<td style="text-align: left;">06:14:00</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">clear</td>
+<td style="text-align: left;">yes</td>
+<td style="text-align: left;">early</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">first</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><strong>TODO</strong></td>
-<td style="text-align: left;">Quantitative / Categorical (Nominal/Ordinal)</td>
-<td style="text-align: left;">TODO description</td>
-<td style="text-align: center;">TODO</td>
+<td style="text-align: left;">06:12:00</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">raining</td>
+<td style="text-align: left;">no</td>
+<td style="text-align: left;">late</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">first</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">06:13:00</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">clear</td>
+<td style="text-align: left;">yes</td>
+<td style="text-align: left;">on time</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">first</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">06:11:00</td>
+<td style="text-align: left;">-1</td>
+<td style="text-align: left;">clear</td>
+<td style="text-align: left;">no</td>
+<td style="text-align: left;">on time</td>
+<td style="text-align: left;">31</td>
+<td style="text-align: left;">Wednesday</td>
+<td style="text-align: left;">second</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">06:10:00</td>
+<td style="text-align: left;">-2</td>
+<td style="text-align: left;">clear</td>
+<td style="text-align: left;">no</td>
+<td style="text-align: left;">on time</td>
+<td style="text-align: left;">29</td>
+<td style="text-align: left;">Thursday</td>
+<td style="text-align: left;">second</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">06:10:00</td>
+<td style="text-align: left;">-2</td>
+<td style="text-align: left;">light rain</td>
+<td style="text-align: left;">no</td>
+<td style="text-align: left;">on time</td>
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">Monday</td>
+<td style="text-align: left;">second</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">06:11:00</td>
+<td style="text-align: left;">-1</td>
+<td style="text-align: left;">clear</td>
+<td style="text-align: left;">no</td>
+<td style="text-align: left;">on time</td>
+<td style="text-align: left;">27</td>
+<td style="text-align: left;">Wednesday</td>
+<td style="text-align: left;">second</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">06:09:00</td>
+<td style="text-align: left;">-3</td>
+<td style="text-align: left;">clear</td>
+<td style="text-align: left;">no</td>
+<td style="text-align: left;">on time</td>
+<td style="text-align: left;">18</td>
+<td style="text-align: left;">Wednesday</td>
+<td style="text-align: left;">second</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">06:09:00</td>
+<td style="text-align: left;">-3</td>
+<td style="text-align: left;">clear</td>
+<td style="text-align: left;">no</td>
+<td style="text-align: left;">late</td>
+<td style="text-align: left;">20</td>
+<td style="text-align: left;">Thursday</td>
+<td style="text-align: left;">second</td>
 </tr>
 </tbody>
 </table>
-</section>
-<section id="impact-and-utility" class="level2">
-<h2 class="anchored" data-anchor-id="impact-and-utility">Impact and Utility</h2>
-<p>TODO: 1–2 sentences on who benefits from this analysis and why (e.g.&nbsp;planners, analysts, decision-makers in your domain).</p>
-<p>To guide the reader down the stem of the Martini structure, this story addresses the following questions before opening up to free exploration:</p>
-<section id="todo-research-question-1" class="level3">
-<h3 class="anchored" data-anchor-id="todo-research-question-1">TODO: Research Question 1</h3>
-<p>TODO: 2–3 sentences previewing what section 1 (chart1) will reveal.</p>
-</section>
-<section id="todo-research-question-2" class="level3">
-<h3 class="anchored" data-anchor-id="todo-research-question-2">TODO: Research Question 2</h3>
-<p>TODO: 2–3 sentences previewing what section 2 (chart2) will reveal.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
 
 
-</section>
-</section>
 
-</main> <!-- /main -->
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
@@ -716,9 +839,19 @@ ul.task-list li input[type="checkbox"] {
   <script type="application/javascript">
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./data_profiling.html" class="pagination-link" aria-label="Initial Data Profiling">
+        <span class="nav-page-text">Initial Data Profiling</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
 </div> <!-- /content -->
 
 
 
 
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
 </body></html>

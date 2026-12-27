@@ -1,10 +1,192 @@
 [
   {
+    "objectID": "statistical_prediction.html",
+    "href": "statistical_prediction.html",
+    "title": "Statistical Prediction",
+    "section": "",
+    "text": "TODO: Update the dashboard caption accordingly\nTODO: Explain the significance of the dashboard\nTODO: Explain the instructions of the dashboard",
+    "crumbs": [
+      "Statistical Modelling",
+      "Prediction"
+    ]
+  },
+  {
+    "objectID": "limitations.html",
+    "href": "limitations.html",
+    "title": "Limitations",
+    "section": "",
+    "text": "TODO: Address the limitations and trade-offs that were considered\n\n\n\n Back to top",
+    "crumbs": [
+      "Limitations"
+    ]
+  },
+  {
+    "objectID": "hypothesis_testing.html",
+    "href": "hypothesis_testing.html",
+    "title": "Inference (Hypothesis Testing)",
+    "section": "",
+    "text": "TODO: Update the dashboard caption accordingly\nTODO: Explain the significance of the dashboard\nTODO: Explain the instructions of the dashboard",
+    "crumbs": [
+      "Statistical Modelling",
+      "Inference"
+    ]
+  },
+  {
+    "objectID": "data_profiling.html",
+    "href": "data_profiling.html",
+    "title": "Data Profiling",
+    "section": "",
+    "text": "TODO: 2–3 sentences framing the “hook” (the top of the Martini stem). What does the raw/unfiltered data seem to say at first glance, and why is that first impression misleading or incomplete? This sets up the central tension your guided narrative will resolve before handing control over to the reader.\nTODO: 2–3 sentences describing what dataset you’re using and how the Martini Glass structure unfolds (e.g., “This project explores X to uncover Y, beginning with a tightly guided, author-driven walkthrough of key findings along the stem before opening up into an interactive exploration tool at the bowl where you can test your own questions”).",
+    "crumbs": [
+      "Data Analysis",
+      "Initial Data Profiling"
+    ]
+  },
+  {
+    "objectID": "data_profiling.html#the-dataset",
+    "href": "data_profiling.html#the-dataset",
+    "title": "Data Profiling",
+    "section": "The Dataset",
+    "text": "The Dataset\nTODO: 1 short paragraph. Where did this data come from, what does it capture, and over what scope/time window?\nTODO: List out the 2–4 attributes that matter most to your story, in the same style as below. Group them by theme if it helps (e.g. “Spatial attributes” vs. “Engineered/derived attributes”).\nfield_name_1: What it measures and why it matters to the story.\nfield_name_2: What it measures and why it matters to the story.\nfield_name_3: What it measures and why it matters to the story.",
+    "crumbs": [
+      "Data Analysis",
+      "Initial Data Profiling"
+    ]
+  },
+  {
+    "objectID": "data_profiling.html#dataset-information",
+    "href": "data_profiling.html#dataset-information",
+    "title": "Data Profiling",
+    "section": "Dataset Information",
+    "text": "Dataset Information\nDataset: TODO — dataset name\nSource: TODO — organization/provider\nURL: TODO — link to raw data\nLicense: TODO\nDate Accessed: TODO\nTime Period: TODO\nTODO: List out all attributes in the dataset\n\n\n\n\n\n\n\n\n\nAttribute Name\nAttribute Type\nData Semantics\nCardinality\n\n\n\n\nTODO\nQuantitative / Categorical (Nominal/Ordinal)\nTODO description\nTODO\n\n\nTODO\nQuantitative / Categorical (Nominal/Ordinal)\nTODO description\nTODO\n\n\nTODO\nQuantitative / Categorical (Nominal/Ordinal)\nTODO description\nTODO",
+    "crumbs": [
+      "Data Analysis",
+      "Initial Data Profiling"
+    ]
+  },
+  {
+    "objectID": "data_profiling.html#impact-and-utility",
+    "href": "data_profiling.html#impact-and-utility",
+    "title": "Data Profiling",
+    "section": "Impact and Utility",
+    "text": "Impact and Utility\nTODO: 1–2 sentences on who benefits from this analysis and why (e.g. planners, analysts, decision-makers in your domain).\nTo guide the reader down the stem of the Martini structure, this story addresses the following questions before opening up to free exploration:\n\nTODO: Research Question 1\nTODO: 2–3 sentences previewing what section 1 (chart1) will reveal.\n\n\nTODO: Research Question 2\nTODO: 2–3 sentences previewing what section 2 (chart2) will reveal.",
+    "crumbs": [
+      "Data Analysis",
+      "Initial Data Profiling"
+    ]
+  },
+  {
+    "objectID": "conclusion.html",
+    "href": "conclusion.html",
+    "title": "Conclusion",
+    "section": "",
+    "text": "TODO: 2–3 sentences framing the “hook” (the top of the Martini stem). What does the raw/unfiltered data seem to say at first glance, and why is that first impression misleading or incomplete? This sets up the central tension your guided narrative will resolve before handing control over to the reader.\nTODO: 2–3 sentences describing what dataset you’re using and how the Martini Glass structure unfolds (e.g., “This project explores X to uncover Y, beginning with a tightly guided, author-driven walkthrough of key findings along the stem before opening up into an interactive exploration tool at the bowl where you can test your own questions”).",
+    "crumbs": [
+      "Conclusion"
+    ]
+  },
+  {
+    "objectID": "conclusion.html#the-dataset",
+    "href": "conclusion.html#the-dataset",
+    "title": "Conclusion",
+    "section": "The Dataset",
+    "text": "The Dataset\nTODO: 1 short paragraph. Where did this data come from, what does it capture, and over what scope/time window?\nTODO: List out the 2–4 attributes that matter most to your story, in the same style as below. Group them by theme if it helps (e.g. “Spatial attributes” vs. “Engineered/derived attributes”).\nfield_name_1: What it measures and why it matters to the story.\nfield_name_2: What it measures and why it matters to the story.\nfield_name_3: What it measures and why it matters to the story.",
+    "crumbs": [
+      "Conclusion"
+    ]
+  },
+  {
+    "objectID": "conclusion.html#dataset-information",
+    "href": "conclusion.html#dataset-information",
+    "title": "Conclusion",
+    "section": "Dataset Information",
+    "text": "Dataset Information\nDataset: TODO — dataset name\nSource: TODO — organization/provider\nURL: TODO — link to raw data\nLicense: TODO\nDate Accessed: TODO\nTime Period: TODO\nTODO: List out all attributes in the dataset\n\n\n\n\n\n\n\n\n\nAttribute Name\nAttribute Type\nData Semantics\nCardinality\n\n\n\n\nTODO\nQuantitative / Categorical (Nominal/Ordinal)\nTODO description\nTODO\n\n\nTODO\nQuantitative / Categorical (Nominal/Ordinal)\nTODO description\nTODO\n\n\nTODO\nQuantitative / Categorical (Nominal/Ordinal)\nTODO description\nTODO",
+    "crumbs": [
+      "Conclusion"
+    ]
+  },
+  {
+    "objectID": "conclusion.html#impact-and-utility",
+    "href": "conclusion.html#impact-and-utility",
+    "title": "Conclusion",
+    "section": "Impact and Utility",
+    "text": "Impact and Utility\nTODO: 1–2 sentences on who benefits from this analysis and why (e.g. planners, analysts, decision-makers in your domain).\nTo guide the reader down the stem of the Martini structure, this story addresses the following questions before opening up to free exploration:\n\nTODO: Research Question 1\nTODO: 2–3 sentences previewing what section 1 (chart1) will reveal.\n\n\nTODO: Research Question 2\nTODO: 2–3 sentences previewing what section 2 (chart2) will reveal.",
+    "crumbs": [
+      "Conclusion"
+    ]
+  },
+  {
+    "objectID": "data_cleaning.html",
+    "href": "data_cleaning.html",
+    "title": "Data Cleaning",
+    "section": "",
+    "text": "TODO: 2–3 sentences framing the “hook” (the top of the Martini stem). What does the raw/unfiltered data seem to say at first glance, and why is that first impression misleading or incomplete? This sets up the central tension your guided narrative will resolve before handing control over to the reader.\nTODO: 2–3 sentences describing what dataset you’re using and how the Martini Glass structure unfolds (e.g., “This project explores X to uncover Y, beginning with a tightly guided, author-driven walkthrough of key findings along the stem before opening up into an interactive exploration tool at the bowl where you can test your own questions”).",
+    "crumbs": [
+      "Data Analysis",
+      "Data Cleaning"
+    ]
+  },
+  {
+    "objectID": "data_cleaning.html#the-dataset",
+    "href": "data_cleaning.html#the-dataset",
+    "title": "Data Cleaning",
+    "section": "The Dataset",
+    "text": "The Dataset\nTODO: 1 short paragraph. Where did this data come from, what does it capture, and over what scope/time window?\nTODO: List out the 2–4 attributes that matter most to your story, in the same style as below. Group them by theme if it helps (e.g. “Spatial attributes” vs. “Engineered/derived attributes”).\nfield_name_1: What it measures and why it matters to the story.\nfield_name_2: What it measures and why it matters to the story.\nfield_name_3: What it measures and why it matters to the story.",
+    "crumbs": [
+      "Data Analysis",
+      "Data Cleaning"
+    ]
+  },
+  {
+    "objectID": "data_cleaning.html#dataset-information",
+    "href": "data_cleaning.html#dataset-information",
+    "title": "Data Cleaning",
+    "section": "Dataset Information",
+    "text": "Dataset Information\nDataset: TODO — dataset name\nSource: TODO — organization/provider\nURL: TODO — link to raw data\nLicense: TODO\nDate Accessed: TODO\nTime Period: TODO\nTODO: List out all attributes in the dataset\n\n\n\n\n\n\n\n\n\nAttribute Name\nAttribute Type\nData Semantics\nCardinality\n\n\n\n\nTODO\nQuantitative / Categorical (Nominal/Ordinal)\nTODO description\nTODO\n\n\nTODO\nQuantitative / Categorical (Nominal/Ordinal)\nTODO description\nTODO\n\n\nTODO\nQuantitative / Categorical (Nominal/Ordinal)\nTODO description\nTODO",
+    "crumbs": [
+      "Data Analysis",
+      "Data Cleaning"
+    ]
+  },
+  {
+    "objectID": "data_cleaning.html#impact-and-utility",
+    "href": "data_cleaning.html#impact-and-utility",
+    "title": "Data Cleaning",
+    "section": "Impact and Utility",
+    "text": "Impact and Utility\nTODO: 1–2 sentences on who benefits from this analysis and why (e.g. planners, analysts, decision-makers in your domain).\nTo guide the reader down the stem of the Martini structure, this story addresses the following questions before opening up to free exploration:\n\nTODO: Research Question 1\nTODO: 2–3 sentences previewing what section 1 (chart1) will reveal.\n\n\nTODO: Research Question 2\nTODO: 2–3 sentences previewing what section 2 (chart2) will reveal.",
+    "crumbs": [
+      "Data Analysis",
+      "Data Cleaning"
+    ]
+  },
+  {
+    "objectID": "EDA.html",
+    "href": "EDA.html",
+    "title": "Exploratory Data Analysis",
+    "section": "",
+    "text": "Figure 1: TODO: Update the figure caption accordingly\nTODO: Explain the significance of the plot",
+    "crumbs": [
+      "Data Analysis",
+      "Exploratory Data Analysis"
+    ]
+  },
+  {
+    "objectID": "EDA.html#dashboard-title",
+    "href": "EDA.html#dashboard-title",
+    "title": "Exploratory Data Analysis",
+    "section": "Dashboard title",
+    "text": "Dashboard title\n\n\n\nTODO: Explain the significance of the dashboard\nTODO: Explain the instructions of the dashboard",
+    "crumbs": [
+      "Data Analysis",
+      "Exploratory Data Analysis"
+    ]
+  },
+  {
     "objectID": "index.html",
     "href": "index.html",
     "title": "Introduction",
     "section": "",
-    "text": "TODO: 2–3 sentences framing the “hook” (the top of the Martini stem). What does the raw/unfiltered data seem to say at first glance, and why is that first impression misleading or incomplete? This sets up the central tension your guided narrative will resolve before handing control over to the reader.\nTODO: 2–3 sentences describing what dataset you’re using and how the Martini Glass structure unfolds (e.g., “This project explores X to uncover Y, beginning with a tightly guided, author-driven walkthrough of key findings along the stem before opening up into an interactive exploration tool at the bowl where you can test your own questions”).",
+    "text": "NotePreview Dataset\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\narrival_time\ndelay_minutes\nweather\ntrainee_driver\nprevious_bus\nnum_people\nday_of_week\nsemester\n\n\n\n\n06:20:00\n8\nclear\nyes\ncancelled\nNA\nNA\nfirst\n\n\n06:14:00\n2\nclear\nyes\nearly\nNA\nNA\nfirst\n\n\n06:12:00\n0\nraining\nno\nlate\nNA\nNA\nfirst\n\n\n06:13:00\n1\nclear\nyes\non time\nNA\nNA\nfirst\n\n\n06:11:00\n-1\nclear\nno\non time\n31\nWednesday\nsecond\n\n\n06:10:00\n-2\nclear\nno\non time\n29\nThursday\nsecond\n\n\n06:10:00\n-2\nlight rain\nno\non time\nNA\nMonday\nsecond\n\n\n06:11:00\n-1\nclear\nno\non time\n27\nWednesday\nsecond\n\n\n06:09:00\n-3\nclear\nno\non time\n18\nWednesday\nsecond\n\n\n06:09:00\n-3\nclear\nno\nlate\n20\nThursday\nsecond\n\n\n\n\n\n\n\n\n\n\n\n Back to top",
     "crumbs": [
       "Introduction"
     ]
@@ -40,42 +222,13 @@
     ]
   },
   {
-    "objectID": "dashboard.html",
-    "href": "dashboard.html",
-    "title": "Dashboard",
+    "objectID": "reference.html",
+    "href": "reference.html",
+    "title": "References",
     "section": "",
-    "text": "TODO: Update the dashboard caption accordingly\nTODO: Explain the significance of the dashboard\nTODO: Explain the instructions of the dashboard"
-  },
-  {
-    "objectID": "finding-01.html",
-    "href": "finding-01.html",
-    "title": "TODO: Finding Title",
-    "section": "",
-    "text": "Figure 1: TODO: Update the figure caption accordingly\nTODO: Explain the significance of the plot",
+    "text": "Back to top",
     "crumbs": [
-      "Findings",
-      "{{Page 1 Title}}"
-    ]
-  },
-  {
-    "objectID": "finding-01.html#dashboard-title",
-    "href": "finding-01.html#dashboard-title",
-    "title": "TODO: Finding Title",
-    "section": "Dashboard title",
-    "text": "Dashboard title\n\n\n\nTODO: Explain the significance of the dashboard\nTODO: Explain the instructions of the dashboard",
-    "crumbs": [
-      "Findings",
-      "{{Page 1 Title}}"
-    ]
-  },
-  {
-    "objectID": "limitations.html",
-    "href": "limitations.html",
-    "title": "Limitations",
-    "section": "",
-    "text": "TODO: Address the limitations and trade-offs that were considered",
-    "crumbs": [
-      "{{Project Limitations}}"
+      "References"
     ]
   }
 ]

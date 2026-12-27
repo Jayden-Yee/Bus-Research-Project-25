@@ -1,6 +1,7 @@
 library(dplyr)
 library(stringr)
 library(hms)
+library(arrow)
 
 clean_data <- function(df) {
   # Trims off whitespace in start and end of values and converts "NA" strings to NA
@@ -44,5 +45,6 @@ clean_data <- function(df) {
            "num_people" = "bus_num_people")
   
   # lapply(bus_data_clean, unique)
+  write_csv_arrow(bus_data_clean, "data/bus_data_clean.csv")
   return(bus_data_clean)
 }

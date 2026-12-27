@@ -16,5 +16,26 @@
   },
   "limitations.qmd": {
     "limitations.html": "95f00dab"
+  },
+  "introduction.qmd": {
+    "introduction.html": "385731fc"
+  },
+  "data_profiling.qmd": {
+    "data_profiling.html": "6345b228"
+  },
+  "EDA.qmd": {
+    "EDA.html": "42d94fc1"
+  },
+  "hypothesis_testing.qmd": {
+    "hypothesis_testing.html": "b0221528"
+  },
+  "data_cleaning.qmd": {
+    "data_cleaning.html": "c91aef19"
+  },
+  "statistical_prediction.qmd": {
+    "statistical_prediction.html": "75bcc7ed"
+  },
+  "conclusion.qmd": {
+    "conclusion.html": "bed85d54"
   }
 }

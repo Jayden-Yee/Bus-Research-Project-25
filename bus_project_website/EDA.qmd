@@ -1,5 +1,5 @@
 ---
-title: "TODO: Finding Title"
+title: "Exploratory Data Analysis"
 ---
 
 <!-- TODO: Copy and Paste this template for other findings -->

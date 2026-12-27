@@ -1,5 +1,5 @@
 ---
-title: "Dashboard"
+title: "Inference (Hypothesis Testing)"
 ---
 
 
