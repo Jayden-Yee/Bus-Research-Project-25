@@ -1,0 +1,38 @@
+time, weather, trainee_driver, previous_bus
+6:11, clear, no, NA
+6:10, clear, no, NA
+6:11, clear, no, NA
+6:11, clear, no, NA
+6:13, clear, yes, NA
+6:11, clear, no, NA
+6:12, clear, no, NA
+6:14, clear, no, canceled
+6:12, clear, no, early
+6:12, clear, no, late
+6:11, raining, no, early
+6:12, clear, no, early
+6:12, raining, no, early
+6:20, clear, yes, canceled
+6:11, clear, no, early
+6:12, clear, no, on time
+6:11, clear, no, on time
+6:14, clear, no, NA
+6:14, clear, no, early
+6:11, clear, no, on time
+6:17, clear, no, early
+6:12, clear, no, on time
+6:14, clear, no, on time
+6:16, clear, no, on time
+6:14, clear, yes, early
+6:12, raining, no, late
+6:12, clear, no, early
+6:12, raining, no, early
+6:14, raining, no, NA
+6:12, clear, no, early
+6:13, clear, yes, on time
+6:11, clear, no, early
+6:11, clear, no, on time
+6:16, raining, no, early
+6:12, clear, no, late
+6:11, raining, no, late
+6:11, raining, no, early
