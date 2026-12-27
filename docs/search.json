@@ -44,10 +44,7 @@
     "href": "dashboard.html",
     "title": "Dashboard",
     "section": "",
-    "text": "TODO: Update the dashboard caption accordingly\nTODO: Explain the significance of the dashboard\nTODO: Explain the instructions of the dashboard",
-    "crumbs": [
-      "{{Interactive Dashboard}}"
-    ]
+    "text": "TODO: Update the dashboard caption accordingly\nTODO: Explain the significance of the dashboard\nTODO: Explain the instructions of the dashboard"
   },
   {
     "objectID": "finding-01.html",
@@ -61,16 +58,6 @@
     ]
   },
   {
-    "objectID": "limitations.html",
-    "href": "limitations.html",
-    "title": "Limitations",
-    "section": "",
-    "text": "TODO: Address the limitations and trade-offs that were considered",
-    "crumbs": [
-      "{{Project Limitations}}"
-    ]
-  },
-  {
     "objectID": "finding-01.html#dashboard-title",
     "href": "finding-01.html#dashboard-title",
     "title": "TODO: Finding Title",
@@ -79,6 +66,16 @@
     "crumbs": [
       "Findings",
       "{{Page 1 Title}}"
+    ]
+  },
+  {
+    "objectID": "limitations.html",
+    "href": "limitations.html",
+    "title": "Limitations",
+    "section": "",
+    "text": "TODO: Address the limitations and trade-offs that were considered",
+    "crumbs": [
+      "{{Project Limitations}}"
     ]
   }
 ]
