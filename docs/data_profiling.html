@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Data Profiling – Morning Bus Arrival Delay Analysis</title>
+<title>Data Profiling and Cleaning – Morning Bus Arrival Delay Analysis</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -36,7 +36,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./data_cleaning.html" rel="next">
+<link href="./EDA.html" rel="next">
 <link href="./index.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -90,9 +90,12 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./data_profiling.html">Data Analysis</a></li><li class="breadcrumb-item"><a href="./data_profiling.html">Initial Data Profiling</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./data_profiling.html">Data Analysis</a></li><li class="breadcrumb-item"><a href="./data_profiling.html">Data Profiling and Cleaning</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
     </div>
   </nav>
 </header>
@@ -105,6 +108,11 @@ ul.task-list li input[type="checkbox"] {
       <a href="./">Morning Bus Arrival Delay Analysis</a> 
     </div>
       </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
@@ -122,13 +130,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./data_profiling.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Initial Data Profiling</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./data_cleaning.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Data Cleaning</span></a>
+ <span class="menu-text">Data Profiling and Cleaning</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -174,7 +176,7 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./reference.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">References &amp; Sources</span></a>
+ <span class="menu-text">References</span></a>
   </div>
 </li>
     </ul>
@@ -187,22 +189,22 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#the-dataset" id="toc-the-dataset" class="nav-link active" data-scroll-target="#the-dataset">The Dataset</a></li>
-  <li><a href="#dataset-information" id="toc-dataset-information" class="nav-link" data-scroll-target="#dataset-information">Dataset Information</a></li>
-  <li><a href="#impact-and-utility" id="toc-impact-and-utility" class="nav-link" data-scroll-target="#impact-and-utility">Impact and Utility</a>
+  <li><a href="#initial-data-profiling" id="toc-initial-data-profiling" class="nav-link active" data-scroll-target="#initial-data-profiling">Initial Data Profiling</a>
   <ul class="collapse">
-  <li><a href="#todo-research-question-1" id="toc-todo-research-question-1" class="nav-link" data-scroll-target="#todo-research-question-1">TODO: Research Question 1</a></li>
-  <li><a href="#todo-research-question-2" id="toc-todo-research-question-2" class="nav-link" data-scroll-target="#todo-research-question-2">TODO: Research Question 2</a></li>
+  <li><a href="#data-dictionary" id="toc-data-dictionary" class="nav-link" data-scroll-target="#data-dictionary">Data Dictionary</a></li>
+  <li><a href="#data-quality-issues" id="toc-data-quality-issues" class="nav-link" data-scroll-target="#data-quality-issues">Data Quality Issues</a></li>
+  <li><a href="#refined-research-questions" id="toc-refined-research-questions" class="nav-link" data-scroll-target="#refined-research-questions">Refined Research Questions</a></li>
   </ul></li>
+  <li><a href="#data-cleaning" id="toc-data-cleaning" class="nav-link" data-scroll-target="#data-cleaning">Data Cleaning</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./data_profiling.html">Data Analysis</a></li><li class="breadcrumb-item"><a href="./data_profiling.html">Initial Data Profiling</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./data_profiling.html">Data Analysis</a></li><li class="breadcrumb-item"><a href="./data_profiling.html">Data Profiling and Cleaning</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">Data Profiling</h1>
+<h1 class="title">Data Profiling and Cleaning</h1>
 </div>
 
 
@@ -219,79 +221,163 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>TODO: 2–3 sentences framing the “hook” (the top of the Martini stem). What does the raw/unfiltered data seem to say at first glance, and why is that first impression misleading or incomplete? This sets up the central tension your guided narrative will resolve before handing control over to the reader.</p>
-<p>TODO: 2–3 sentences describing what dataset you’re using and how the Martini Glass structure unfolds (e.g., “This project explores X to uncover Y, beginning with a tightly guided, author-driven walkthrough of key findings along the stem before opening up into an interactive exploration tool at the bowl where you can test your own questions”).</p>
-<section id="the-dataset" class="level2">
-<h2 class="anchored" data-anchor-id="the-dataset">The Dataset</h2>
-<p>TODO: 1 short paragraph. Where did this data come from, what does it capture, and over what scope/time window?</p>
-<p>TODO: List out the 2–4 attributes that matter most to your story, in the same style as below. Group them by theme if it helps (e.g.&nbsp;“Spatial attributes” vs.&nbsp;“Engineered/derived attributes”).</p>
-<p><strong>field_name_1:</strong> What it measures and why it matters to the story.</p>
-<p><strong>field_name_2:</strong> What it measures and why it matters to the story.</p>
-<p><strong>field_name_3:</strong> What it measures and why it matters to the story.</p>
-</section>
-<section id="dataset-information" class="level2">
-<h2 class="anchored" data-anchor-id="dataset-information">Dataset Information</h2>
-<p><strong>Dataset:</strong> TODO — dataset name</p>
-<p><strong>Source:</strong> TODO — organization/provider</p>
-<p><strong>URL:</strong> TODO — link to raw data</p>
-<p><strong>License:</strong> TODO</p>
-<p><strong>Date Accessed:</strong> TODO</p>
-<p><strong>Time Period:</strong> TODO</p>
-<p>TODO: List out all attributes in the dataset</p>
+<section id="initial-data-profiling" class="level2">
+<h2 class="anchored" data-anchor-id="initial-data-profiling">Initial Data Profiling</h2>
+<p><strong>Sample Size:</strong> 73 (after cleaning)<br> <strong>Attributes:</strong> 8<br> <strong>What Each Row is:</strong> A Route 25 bus arrival at the scheduled <strong>6:12 AM</strong> slot on a distinct day.<br> <strong>Unique Key:</strong> None</p>
+<section id="data-dictionary" class="level3">
+<h3 class="anchored" data-anchor-id="data-dictionary">Data Dictionary</h3>
+<p>To build the data dictionary, I wrote a custom script that automatically generates a full report with each attribute’s name, cardinality, and distribution in a copy-pasteable format.<br> <a href="profile_report.html" target="_blank">View the full report</a></p>
+<p>In addition, I built a Shiny app that allows for interactive exploration of the dataset, including filtering by variables and visualizing distributions for quantitative and temporal variables to better understand their distribution.<br> <a href="shiny_profiling.html" target="_blank">View Shiny App</a> <em>(may take 10–15 seconds to load in your browser)</em></p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 23%">
-<col style="width: 23%">
-<col style="width: 23%">
-<col style="width: 29%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 44%">
+<col style="width: 14%">
+<col style="width: 14%">
 </colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: left;">Attribute Name</th>
-<th style="text-align: left;">Attribute Type</th>
-<th style="text-align: left;">Data Semantics</th>
-<th style="text-align: center;">Cardinality</th>
+<th style="text-align: left;"><strong>Column</strong></th>
+<th style="text-align: left;"><strong>Type</strong></th>
+<th style="text-align: left;"><strong>Semantic</strong></th>
+<th style="text-align: left;"><strong>Cardinality</strong></th>
+<th style="text-align: left;"><strong>Distribution</strong></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;"><strong>TODO</strong></td>
-<td style="text-align: left;">Quantitative / Categorical (Nominal/Ordinal)</td>
-<td style="text-align: left;">TODO description</td>
-<td style="text-align: center;">TODO</td>
+<td style="text-align: left;"><strong>arrival_time</strong></td>
+<td style="text-align: left;">Temporal (HH:MM)</td>
+<td style="text-align: left;">The arrival time of the bus in Vancouver time (PST / PDT) rounded down to the nearest minute.</td>
+<td style="text-align: left;"><strong>[06:09, 06:20]</strong><br>1-minute steps</td>
+<td style="text-align: left;"><strong>Center</strong>: 6:11<br>Right-skewed<br>Unimodal</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><strong>TODO</strong></td>
-<td style="text-align: left;">Quantitative / Categorical (Nominal/Ordinal)</td>
-<td style="text-align: left;">TODO description</td>
-<td style="text-align: center;">TODO</td>
+<td style="text-align: left;"><strong>delay_minutes</strong></td>
+<td style="text-align: left;">Quantitative (interval)</td>
+<td style="text-align: left;">Arrival delay in minutes relative to scheduled time (6:12 AM). Negative values indicate an early arrival.</td>
+<td style="text-align: left;"><strong>[-3, 8] minutes</strong><br>discrete</td>
+<td style="text-align: left;"><strong>Center</strong>: -1<br>Right-skewed<br>Unimodal</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><strong>TODO</strong></td>
-<td style="text-align: left;">Quantitative / Categorical (Nominal/Ordinal)</td>
-<td style="text-align: left;">TODO description</td>
-<td style="text-align: center;">TODO</td>
+<td style="text-align: left;"><strong>weather</strong></td>
+<td style="text-align: left;">Nominal</td>
+<td style="text-align: left;">The weather when the bus arrives.<br><br><strong>clear</strong>: no rain<br><strong>raining</strong>: any rain (only recorded first semester)<br><strong>light rain</strong>: not enough rain to need an umbrella (only recorded second semester)<br><strong>medium rain</strong>: umbrella needed (only recorded second semester)</td>
+<td style="text-align: left;"><strong>4</strong><br>(clear,<br>raining,<br>light rain,<br>medium rain)</td>
+<td style="text-align: left;"><strong>clear</strong>:<br>56 (76.7%)<br><strong>raining</strong>:<br>8 (11%),<br><strong>light rain</strong>:<br>3 (4.1%),<br><strong>medium rain</strong>:<br>6 (8.2%).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>trainee_driver</strong></td>
+<td style="text-align: left;">Nominal</td>
+<td style="text-align: left;">Whether there is a person with an orange vest monitoring the bus driver. NA if not recorded.</td>
+<td style="text-align: left;"><strong>2</strong><br>(yes,<br>no)</td>
+<td style="text-align: left;"><strong>no</strong>:<br>68 (93.2%)<br><strong>yes</strong>:<br>4 (5.5%)<br><strong>NA</strong>:<br>1 (1.4%)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>previous_bus</strong></td>
+<td style="text-align: left;">Ordinal</td>
+<td style="text-align: left;">Timeliness of the prior bus relative to its scheduled time at the same bus stop. Tracked using the GO app. Began being recorded after the first 7 observations. NA if not recorded or the bus could not be tracked.<br><br><strong>on time</strong>: within +- 1 min of the scheduled time (6:00 AM first semester, 5:57 AM second semester)<br><strong>early</strong>: &gt;= 2 min before scheduled time<br><strong>late</strong>: &gt;= 2 min after scheduled time<br><strong>cancelled</strong>: GO app announced the bus was cancelled</td>
+<td style="text-align: left;"><strong>4</strong><br>(early,<br>on time,<br>late,<br>cancelled)</td>
+<td style="text-align: left;"><strong>early</strong>:<br>27 (37%)<br><strong>on time</strong>:<br>25 (34.2%)<br><strong>late</strong>:<br>6 (8.2%)<br><strong>cancelled</strong>:<br>5 (6.8%)<br><strong>NA</strong><br>10 (13.7%)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>num_people</strong></td>
+<td style="text-align: left;">Quantitative (ratio)</td>
+<td style="text-align: left;">The total number of passengers on the bus at arrival. Manually counted, including passengers who exited the bus. Began being tracked in the second semester. NA if not recorded.</td>
+<td style="text-align: left;"><strong>[18, 41] people</strong><br>discrete</td>
+<td style="text-align: left;"><strong>Center</strong>: 27<br>~Normal<br>Unimodal<br><br><strong>NA</strong>:<br>42 (57.5%)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>day_of_week</strong></td>
+<td style="text-align: left;">Ordinal</td>
+<td style="text-align: left;">The full name of the day of the week of the observation. Began being tracked in the second semester. NA if not recorded</td>
+<td style="text-align: left;"><strong>5</strong><br>(Monday,<br>Tuesday,<br>Wednesday,<br>Thursday,<br>Friday)</td>
+<td style="text-align: left;"><strong>Monday</strong>:<br>11 (15.1%)<br><strong>Tuesday</strong>:<br>1 (1.4%)<br><strong>Wednesday</strong>:<br>12 (16.4%)<br><strong>Thursday</strong>:<br>11 (15.1%)<br><strong>Friday</strong>:<br>1 (1.4%)<br><strong>NA</strong>:<br>37 (50.7%)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>semester</strong></td>
+<td style="text-align: left;">Ordinal</td>
+<td style="text-align: left;">The UBC semester of the observation.<br><br><strong>first</strong>: Sept-Dec 2025<br><strong>second</strong>: Jan-Apr 2026</td>
+<td style="text-align: left;"><strong>2</strong><br>(first,<br>second)</td>
+<td style="text-align: left;"><strong>first</strong>:<br>37 (50.7%)<br><strong>second</strong>:<br>36 (49.3%)</td>
 </tr>
 </tbody>
 </table>
 </section>
-<section id="impact-and-utility" class="level2">
-<h2 class="anchored" data-anchor-id="impact-and-utility">Impact and Utility</h2>
-<p>TODO: 1–2 sentences on who benefits from this analysis and why (e.g.&nbsp;planners, analysts, decision-makers in your domain).</p>
-<p>To guide the reader down the stem of the Martini structure, this story addresses the following questions before opening up to free exploration:</p>
-<section id="todo-research-question-1" class="level3">
-<h3 class="anchored" data-anchor-id="todo-research-question-1">TODO: Research Question 1</h3>
-<p>TODO: 2–3 sentences previewing what section 1 (chart1) will reveal.</p>
+<section id="data-quality-issues" class="level3">
+<h3 class="anchored" data-anchor-id="data-quality-issues">Data Quality Issues</h3>
+<ul>
+<li><strong>Distribution</strong>
+<ul>
+<li><strong>Tuesday</strong> and <strong>Friday</strong> only appear once in the <code>day_of_week</code> variable, so they cannot be used for analysis with this variable</li>
+<li>There were only <strong>4</strong> trainee driver observations in the <code>trainee_driver</code> variable</li>
+<li>There are only <strong>5</strong> observations for <strong>cancelled</strong> and <strong>6</strong> observations for <strong>late</strong> for the <code>previous_bus</code> variable</li>
+<li><code>weather</code> contains values that were recorded only in the first semester (<code>raining</code>) or only in the second semester (<code>light rain</code> and <code>medium rain</code>). In addition, there are only <strong>3</strong> <code>light rain</code> and <strong>6</strong> <code>medium rain</code> observations. May need to combine into one “raining” category or perform a separate analysis for the second semester.</li>
+<li>There is potentially an extreme outlier at <strong>6:20</strong> arrival time</li>
+</ul></li>
+<li><strong>Data Context and Recording</strong>
+<ul>
+<li>The bus prior to the one scheduled for <strong>6:12 AM</strong> was scheduled for <strong>6:00 AM</strong> in the first semester but <strong>5:57 AM</strong> for the second semester, which may be a potential confounding variable.</li>
+<li>The recording of the <code>weather</code> variable for <code>light rain</code> and <code>medium rain</code> is subjective</li>
+<li>The recording of the <code>arrival_time</code> variable is rounded down to the nearest minute based on the time seen on the phone. So, true arrival time is <code>[observed time, observed time + 1)</code></li>
+<li>As the data was collected and written down manually, there may be potential errors and deviations from the true record. For the <code>num_people</code> variable, there is an estimated measurement error of about <strong>+- 2 people</strong>.</li>
+</ul></li>
+<li><strong>Missingness</strong>
+<ul>
+<li>Data analysis using <code>num_people</code> and <code>day_of_week</code> variables is restricted to the second semester, as they were not collected in the first semester</li>
+<li>Missingness in <code>trainee_driver</code> and <code>num_people</code> (other than not being recorded in the first semester) is <strong>Missing Completely at Random (MCAR)</strong>, as I had just forgotten to record the data</li>
+<li>There are exactly <strong>3</strong> observations missing from the <code>previous_bus</code> variable (<strong>~5%</strong> of observations, not including ones where <code>previous_bus</code> had yet to be tracked) due to it not being trackable from the GO app, which may potentially be <strong>MNAR</strong> (i.e.&nbsp;if the bus driver was running late and forgot to turn on the tracker)</li>
+</ul></li>
+</ul>
 </section>
-<section id="todo-research-question-2" class="level3">
-<h3 class="anchored" data-anchor-id="todo-research-question-2">TODO: Research Question 2</h3>
-<p>TODO: 2–3 sentences previewing what section 2 (chart2) will reveal.</p>
+<section id="refined-research-questions" class="level3">
+<h3 class="anchored" data-anchor-id="refined-research-questions">Refined Research Questions</h3>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Primary Research Questions
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p style="margin-bottom: 0.4rem;">
+Does the arrival delay of the Route 25 bus to UBC (scheduled at <strong>6:12 AM</strong> at the nearest stop to my house) vary depending on:
+</p>
+<ol type="1">
+<li><mark>Whether it was a <strong>clear or rainy day</strong></mark> <em>(refined from “type and magnitude of weather”)</em></li>
+<li>Whether there was a <strong>trainee driver</strong> or not</li>
+<li>The <strong>timeliness of arrival</strong> of the bus prior</li>
+<li>The <strong>number of people</strong> on the bus at arrival</li>
+<li><mark>Whether it was <strong>Monday, Wednesday, or Thursday</strong></mark> <em>(refined from “day of the week”)</em></li>
+<li>The <strong>semester</strong></li>
+</ol>
+</div>
+</div>
+</section>
+</section>
+<section id="data-cleaning" class="level2">
+<h2 class="anchored" data-anchor-id="data-cleaning">Data Cleaning</h2>
+<p style="margin-bottom: 0;">
+After profiling the dataset, I performed data cleaning to ensure that the dataset is suitable for analysis. This is all the data cleaning I performed:
+</p>
+<ul>
+<li>Trimmed whitespace in the start and end of all values</li>
+<li>Converted <strong>“NA”</strong> strings to actual <strong>NA</strong> values</li>
+<li>Excluded a cancelled trip as only one was cancelled and it would have caused issues in data wrangling and analysis</li>
+<li>Converted attributes to their correct data type</li>
+<li>Added two columns (<code>delay_minutes</code> and <code>semester</code>) that would be important for analysis</li>
+<li>Renamed <strong>“canceled”</strong> values to the Canadian spelling of <strong>“cancelled”</strong> in the <code>previous_bus</code> variable</li>
+<li>Renamed two columns to be more clear and concise (<code>time</code> to <code>arrival_time</code> and <code>bus_num_people</code> to <code>num_people</code>)</li>
+<li>Exported the cleaned dataset to a file to be used for further analysis</li>
+</ul>
 
 
 </section>
-</section>
 
-</main> <!-- /main -->
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
@@ -775,8 +861,8 @@ ul.task-list li input[type="checkbox"] {
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./data_cleaning.html" class="pagination-link" aria-label="Data Cleaning">
-        <span class="nav-page-text">Data Cleaning</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./EDA.html" class="pagination-link" aria-label="Exploratory Data Analysis">
+        <span class="nav-page-text">Exploratory Data Analysis</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

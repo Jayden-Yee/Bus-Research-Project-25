@@ -1,0 +1,26 @@
+---
+title: ""
+engine: knitr
+sidebar: false
+navbar: false
+filters:
+  - shinylive
+format:
+  html:
+    embed-resources: false
+    page-layout: custom
+    toc: false
+---
+
+```{shinylive-r}
+#| standalone: true
+#| viewerHeight: 700
+library(hms)
+
+data_url <- "https://raw.githubusercontent.com/Jayden-Yee/Bus-Research-Project-25/main/bus_data_files/data/bus_data_clean.csv"
+bus_data <- read.csv(data_url)
+bus_data$arrival_time <- as_hms(bus_data$arrival_time)
+
+source("https://raw.githubusercontent.com/Jayden-Yee/Bus-Research-Project-25/main/bus_data_files/quant_profiling/app.R")
+shiny_dist_quant(bus_data)
+```

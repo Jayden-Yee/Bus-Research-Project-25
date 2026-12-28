@@ -1,56 +1,72 @@
 ---
-title: "Data Profiling"
+title: "Data Profiling and Cleaning"
 ---
 
-TODO: 2–3 sentences framing the "hook" (the top of the Martini stem). What does the raw/unfiltered data seem to say at first glance, and why is that first impression misleading or incomplete? This sets up the central tension your guided narrative will resolve before handing control over to the reader.
+## Initial Data Profiling
 
-TODO: 2–3 sentences describing what dataset you're using and how the Martini Glass structure unfolds (e.g., "This project explores X to uncover Y, beginning with a tightly guided, author-driven walkthrough of key findings along the stem before opening up into an interactive exploration tool at the bowl where you can test your own questions").
+**Sample Size:** 73 (after cleaning)<br>
+**Attributes:** 8<br>
+**What Each Row is:** A Route 25 bus arrival at the scheduled **6:12 AM** slot on a distinct day.<br>
+**Unique Key:** None
 
-## The Dataset
+### Data Dictionary
+To build the data dictionary, I wrote a custom script that automatically generates a full report with each attribute's name, cardinality, and distribution in a copy-pasteable format.<br>
+[View the full report](profile_report.html){target="_blank"}
 
-TODO: 1 short paragraph. Where did this data come from, what does it capture, and over what scope/time window?
+In addition, I built a Shiny app that allows for interactive exploration of the dataset, including filtering by variables and visualizing distributions for quantitative and temporal variables to better understand their distribution.<br>
+[View Shiny App](shiny_profiling.html){target="_blank"} *(may take 10–15 seconds to load in your browser)*
 
-TODO: List out the 2–4 attributes that matter most to your story, in the same style as below. Group them by theme if it helps (e.g. "Spatial attributes" vs. "Engineered/derived attributes").
+| **Column** | **Type** | **Semantic** | **Cardinality** | **Distribution** |
+| :--- | :--- | :--- | :--- | :--- |
+| **arrival_time** | Temporal (HH:MM) | The arrival time of the bus in Vancouver time (PST / PDT) rounded down to the nearest minute. | **[06:09, 06:20]**<br>1-minute steps | **Center**: 6:11<br>Right-skewed<br>Unimodal |
+| **delay_minutes** | Quantitative (interval) | Arrival delay in minutes relative to scheduled time (6:12 AM). Negative values indicate an early arrival. | **[-3, 8] minutes**<br>discrete | **Center**: -1<br>Right-skewed<br>Unimodal |
+| **weather** | Nominal | The weather when the bus arrives.<br><br>**clear**: no rain<br>**raining**: any rain (only recorded first semester)<br>**light rain**: not enough rain to need an umbrella (only recorded second semester)<br>**medium rain**: umbrella needed (only recorded second semester) | **4**<br>(clear,<br>raining,<br>light rain,<br>medium rain) | **clear**:<br>56 (76.7%)<br>**raining**:<br>8 (11%),<br>**light rain**:<br>3 (4.1%),<br>**medium rain**:<br>6 (8.2%). |
+| **trainee_driver** | Nominal | Whether there is a person with an orange vest monitoring the bus driver. NA if not recorded. | **2**<br>(yes,<br>no) | **no**:<br>68 (93.2%)<br>**yes**:<br>4 (5.5%)<br>**NA**:<br>1 (1.4%) |
+| **previous_bus** | Ordinal | Timeliness of the prior bus relative to its scheduled time at the same bus stop. Tracked using the GO app. Began being recorded after the first 7 observations. NA if not recorded or the bus could not be tracked.<br><br>**on time**: within +- 1 min of the scheduled time (6:00 AM first semester, 5:57 AM second semester)<br>**early**: >= 2 min before scheduled time<br>**late**: >= 2 min after scheduled time<br>**cancelled**: GO app announced the bus was cancelled | **4**<br>(early,<br>on time,<br>late,<br>cancelled) | **early**:<br>27 (37%)<br>**on time**:<br>25 (34.2%)<br>**late**:<br>6 (8.2%)<br>**cancelled**:<br>5 (6.8%)<br>**NA**<br>10 (13.7%) |
+| **num_people** | Quantitative (ratio) | The total number of passengers on the bus at arrival. Manually counted, including passengers who exited the bus. Began being tracked in the second semester. NA if not recorded. | **[18, 41] people**<br>discrete | **Center**: 27<br>~Normal<br>Unimodal<br><br>**NA**:<br>42 (57.5%) |
+| **day_of_week** | Ordinal | The full name of the day of the week of the observation. Began being tracked in the second semester. NA if not recorded | **5**<br>(Monday,<br>Tuesday,<br>Wednesday,<br>Thursday,<br>Friday) | **Monday**:<br>11 (15.1%)<br>**Tuesday**:<br>1 (1.4%)<br>**Wednesday**:<br>12 (16.4%)<br>**Thursday**:<br>11 (15.1%)<br>**Friday**:<br>1 (1.4%)<br>**NA**:<br>37 (50.7%) |
+| **semester** | Ordinal | The UBC semester of the observation.<br><br>**first**: Sept-Dec 2025<br>**second**: Jan-Apr 2026 | **2**<br>(first,<br>second) | **first**:<br>37 (50.7%)<br>**second**:<br>36 (49.3%) |
+: {tbl-colwidths="[14,14,44,14,14]"}
 
-**field_name_1:** What it measures and why it matters to the story.
+### Data Quality Issues
 
-**field_name_2:** What it measures and why it matters to the story.
+* **Distribution**
+  * **Tuesday** and **Friday** only appear once in the `day_of_week` variable, so they cannot be used for analysis with this variable
+  * There were only **4** trainee driver observations in the `trainee_driver` variable
+  * There are only **5** observations for **cancelled** and **6** observations for **late** for the `previous_bus` variable
+  * `weather` contains values that were recorded only in the first semester (`raining`) or only in the second semester (`light rain` and `medium rain`). In addition, there are only **3** `light rain` and **6** `medium rain` observations. May need to combine into one “raining” category or perform a separate analysis for the second semester.
+  * There is potentially an extreme outlier at **6:20** arrival time
 
-**field_name_3:** What it measures and why it matters to the story.
+* **Data Context and Recording**
+  * The bus prior to the one scheduled for **6:12 AM** was scheduled for **6:00 AM** in the first semester but **5:57 AM** for the second semester, which may be a potential confounding variable.
+  * The recording of the `weather` variable for `light rain` and `medium rain` is subjective
+  * The recording of the `arrival_time` variable is rounded down to the nearest minute based on the time seen on the phone. So, true arrival time is `[observed time, observed time + 1)`
+  * As the data was collected and written down manually, there may be potential errors and deviations from the true record. For the `num_people` variable, there is an estimated measurement error of about **+- 2 people**.
 
-## Dataset Information
+* **Missingness**
+  * Data analysis using `num_people` and `day_of_week` variables is restricted to the second semester, as they were not collected in the first semester
+  * Missingness in `trainee_driver` and `num_people` (other than not being recorded in the first semester) is **Missing Completely at Random (MCAR)**, as I had just forgotten to record the data
+  * There are exactly **3** observations missing from the `previous_bus` variable (**~5%** of observations, not including ones where `previous_bus` had yet to be tracked) due to it not being trackable from the GO app, which may potentially be **MNAR** (i.e. if the bus driver was running late and forgot to turn on the tracker)
 
-**Dataset:** TODO — dataset name
+### Refined Research Questions
+::: {.callout-note icon="false" title="Primary Research Questions"}
+<p style="margin-bottom: 0.4rem;">Does the arrival delay of the Route 25 bus to UBC (scheduled at <strong>6:12 AM</strong> at the nearest stop to my house) vary depending on:</p>
+1. <mark>Whether it was a **clear or rainy day**</mark> *(refined from "type and magnitude of weather")*
+2. Whether there was a **trainee driver** or not
+3. The **timeliness of arrival** of the bus prior
+4. The **number of people** on the bus at arrival
+5. <mark>Whether it was **Monday, Wednesday, or Thursday**</mark> *(refined from "day of the week")*
+6. The **semester**
+:::
 
-**Source:** TODO — organization/provider
+## Data Cleaning
+<p style="margin-bottom: 0;">After profiling the dataset, I performed data cleaning to ensure that the dataset is suitable for analysis. This is all the data cleaning I performed:</p>
 
-**URL:** TODO — link to raw data
-
-**License:** TODO
-
-**Date Accessed:** TODO
-
-**Time Period:** TODO
-
-TODO: List out all attributes in the dataset
-
-| Attribute Name | Attribute Type | Data Semantics | Cardinality |
-| :--- | :--- | :--- | :---: |
-| **TODO** | Quantitative / Categorical (Nominal/Ordinal) | TODO description | TODO |
-| **TODO** | Quantitative / Categorical (Nominal/Ordinal) | TODO description | TODO |
-| **TODO** | Quantitative / Categorical (Nominal/Ordinal) | TODO description | TODO |
-
-
-## Impact and Utility
-
-TODO: 1–2 sentences on who benefits from this analysis and why (e.g. planners, analysts, decision-makers in your domain).
-
-To guide the reader down the stem of the Martini structure, this story addresses the following questions before opening up to free exploration:
-
-### TODO: Research Question 1
-
-TODO: 2–3 sentences previewing what section 1 (chart1) will reveal.
-
-### TODO: Research Question 2
-
-TODO: 2–3 sentences previewing what section 2 (chart2) will reveal.
+- Trimmed whitespace in the start and end of all values
+- Converted **"NA"** strings to actual **NA** values
+- Excluded a cancelled trip as only one was cancelled and it would have caused issues in data wrangling and analysis
+- Converted attributes to their correct data type
+- Added two columns (`delay_minutes` and `semester`) that would be important for analysis
+- Renamed **"canceled"** values to the Canadian spelling of **"cancelled"** in the `previous_bus` variable
+- Renamed two columns to be more clear and concise (`time` to `arrival_time` and `bus_num_people` to `num_people`)
+- Exported the cleaned dataset to a file to be used for further analysis

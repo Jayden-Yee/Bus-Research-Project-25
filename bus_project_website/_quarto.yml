@@ -1,6 +1,8 @@
 project:
   type: website
   output-dir: ../docs
+  resources:
+    - "profile_report.html"
 
 website:
   title: "Morning Bus Arrival Delay Analysis" 
@@ -16,10 +18,8 @@ website:
         
       - section: "Data Analysis"
         contents:
-          - text: "Initial Data Profiling"
+          - text: "Data Profiling and Cleaning"
             href: data_profiling.qmd
-          - text: "Data Cleaning"
-            href: data_cleaning.qmd
           - text: "Exploratory Data Analysis"
             href: EDA.qmd
           - section: "Statistical Modelling"

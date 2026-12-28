@@ -37,5 +37,8 @@
   },
   "conclusion.qmd": {
     "conclusion.html": "bed85d54"
+  },
+  "shiny_profiling.qmd": {
+    "shiny_profiling.html": "bc097868"
   }
 }
