@@ -189,7 +189,8 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#dashboard-title" id="toc-dashboard-title" class="nav-link active" data-scroll-target="#dashboard-title">Dashboard title</a></li>
+  <li><a href="#eda" id="toc-eda" class="nav-link active" data-scroll-target="#eda">EDA</a></li>
+  <li><a href="#refined-research-questions" id="toc-refined-research-questions" class="nav-link" data-scroll-target="#refined-research-questions">Refined Research Questions</a></li>
   </ul>
 </nav>
     </div>
@@ -215,31 +216,185 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<!-- TODO: Copy and Paste this template for other findings -->
-<script>
-  // TODO: Update the JSON file paths to match your exported Altair/Vega-Lite chart specifications
-  vegaEmbed('#chart1', './charts/placeholder_chart.json', {
-    renderer: 'svg',
-    actions: false,
-  })
-
-  vegaEmbed('#chart2', './charts/scatter_placeholder.json', {
-    renderer: 'svg',
-    actions: false,
-  })
-</script>
-<div id="chart1">
-
+<section id="eda" class="level2">
+<h2 class="anchored" data-anchor-id="eda">EDA</h2>
+<p>For EDA, I used the cleaned dataset from the data profiling and cleaning step. I developed quick and simple plots to find potential patterns/differences, and to determine if there’s anything else worth exploring.</p>
+<p>To begin my EDA, I looked into the relationship between arrival delay and each of the other variables in the dataset. <img src="charts/plot_1.png" class="img-fluid" style="width:100.0%" alt="Plot 1 caption"></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="charts/plot_2.png" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption>From here, there seems to be a significant difference in arrival delay between trainee drivers and non-trainee drivers. There is a potential significant difference in arrival delay between semesters as well, but there is overlap, so this may not be the case. For the rest of the variables, there seems to be no significant difference/relationship with arrival delay.</figcaption>
+</figure>
 </div>
-<p><em>Figure 1: TODO: Update the figure caption accordingly</em></p>
-<p>TODO: Explain the significance of the plot</p>
-<section id="dashboard-title" class="level2">
-<h2 class="anchored" data-anchor-id="dashboard-title">Dashboard title</h2>
-<div id="chart2">
-
+<p>Next, I visualized the distribution of arrival delay for the full dataset to see where most of the arrival delays are concentrated.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="charts/plot_3.png" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption>Most of the bus trips are on time or early with a few trips being late.</figcaption>
+</figure>
 </div>
-<p>TODO: Explain the significance of the dashboard</p>
-<p>TODO: Explain the instructions of the dashboard</p>
+<p>As I am interested in the difference in arrival delay between weather conditions with the two magnitudes of rain (light rain and medium rain) converted into the “raining” category, I visualized the distribution of arrival delay between clear and rainy days to see if there is a difference in arrival delay between these weather conditions.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="charts/plot_4.png" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption>The distribution of arrival delay is similar between clear and rainy days, so it is unlikely that there is a significant difference in arrival delay between clear and rainy days.</figcaption>
+</figure>
+</div>
+<p>I then visualized the distribution of arrival delay across different timeliness of arrival of the bus prior and weather conditions to see if there is an interactive effect between these two variables on arrival delay.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="charts/plot_5.png" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption>From this plot, the distribution of arrival delay is similar across different timeliness of arrival of the bus prior and the weather condition, so there is unlikely an interactive effect and it is not worth looking into further.</figcaption>
+</figure>
+</div>
+<p>To gain a better sense of the difference in distribution of arrival delay between the two semesters, I plotted two histograms of arrival delay for each semester with their mean arrival delay indicated by a red vertical line.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="charts/plot_6.png" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption>The mean arrival time in the second semester seems to be about 1.5 min earlier than in the first semester, although the distribution overlap quite a bit. However, in the first semester, there are more trips with longer delays (up to 8 mins delayed).</figcaption>
+</figure>
+</div>
+<p>I also visualized the distribution of arrival delay for each attribute across the two semesters (that have data in both) to see if there are any potential interactive effects.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="charts/plot_8.png" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption>There does not seem to be a significant interactive effect between any of the attributes and semester. However, there are some variations in the distributions of arrival delay between the weather conditions when controlled for semester, which may be interesting to confirm in a statistical analysis. In addition, the cancelled trips of the bus prior are associated with a much higher arrival delay in the first semester that may be worth further exploration. Another interesting observation is that there were only trainee drivers in the first semester, so controlling for trainee drivers will be important when performing statistical analysis between arrival delay and semester.</figcaption>
+</figure>
+</div>
+<p>Grouping by previous_bus categories and semester, I noticed that there were only two trips that were cancalled for the bus prior in the first semester, so the much higher arrival delay associated with cancelled trips in the first semester may not be a significant finding, but rather a result of sampling variability from the small sample size. In addition, the sample size for late and cancelled trips for the bus prior when grouped by semester are quite small, so performing statistical analysis on these groups may not be appropriate.</p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">previous_bus</th>
+<th style="text-align: left;">semester</th>
+<th style="text-align: left;">n</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">early</td>
+<td style="text-align: left;">first</td>
+<td style="text-align: left;">14</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">early</td>
+<td style="text-align: left;">second</td>
+<td style="text-align: left;">13</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">on time</td>
+<td style="text-align: left;">first</td>
+<td style="text-align: left;">8</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">on time</td>
+<td style="text-align: left;">second</td>
+<td style="text-align: left;">17</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">late</td>
+<td style="text-align: left;">first</td>
+<td style="text-align: left;">4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">late</td>
+<td style="text-align: left;">second</td>
+<td style="text-align: left;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">cancelled</td>
+<td style="text-align: left;">first</td>
+<td style="text-align: left;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">cancelled</td>
+<td style="text-align: left;">second</td>
+<td style="text-align: left;">3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">first</td>
+<td style="text-align: left;">9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">second</td>
+<td style="text-align: left;">1</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Grouping by weather conditions and semester, the sample sizes are large enough to perform statistical analysis on these groups.</p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">weather</th>
+<th style="text-align: left;">semester</th>
+<th style="text-align: left;">n</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">clear</td>
+<td style="text-align: left;">first</td>
+<td style="text-align: left;">29</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">clear</td>
+<td style="text-align: left;">second</td>
+<td style="text-align: left;">27</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">raining</td>
+<td style="text-align: left;">first</td>
+<td style="text-align: left;">8</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">raining</td>
+<td style="text-align: left;">second</td>
+<td style="text-align: left;">9</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="refined-research-questions" class="level2">
+<h2 class="anchored" data-anchor-id="refined-research-questions">Refined Research Questions</h2>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Primary Research Questions
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p style="margin-bottom: 0.4rem;">
+Does the arrival delay of the Route 25 bus to UBC (scheduled at <strong>6:12 AM</strong> at the nearest stop to my house) vary depending on:
+</p>
+<ol type="1">
+<li>Whether it was a <strong>clear or rainy day</strong>
+<ul>
+<li><mark>Whether this relationship differs after controlling for <strong>semester</strong></mark></li>
+</ul></li>
+<li>Whether there was a <strong>trainee driver</strong> or not</li>
+<li>The <strong>timeliness of arrival</strong> of the bus prior</li>
+<li>The <strong>number of people</strong> on the bus at arrival</li>
+<li>Whether it was <strong>Monday, Wednesday, or Thursday</strong></li>
+<li>The <strong>semester</strong>
+<ul>
+<li><mark>Whether this relationship differs after restricting to <strong>non-trainee drivers</strong> only</mark></li>
+</ul></li>
+</ol>
+</div>
+</div>
 
 
 </section>
