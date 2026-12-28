@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Inference (Hypothesis Testing) – Morning Bus Arrival Delay Analysis</title>
+<title>Statistical Inference – Morning Bus Arrival Delay Analysis</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -25,6 +25,41 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -77,7 +112,40 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
+<script src="site_libs/kePrint-0.0.1/kePrint.js"></script>
 
+<link href="site_libs/lightable-0.0.1/lightable.css" rel="stylesheet">
+
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -184,15 +252,34 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#weather-clear-vs.-rainy-days" id="toc-weather-clear-vs.-rainy-days" class="nav-link active" data-scroll-target="#weather-clear-vs.-rainy-days">1. Weather (Clear vs.&nbsp;Rainy Days)</a>
+  <ul class="collapse">
+  <li><a href="#controlled-for-semester" id="toc-controlled-for-semester" class="nav-link" data-scroll-target="#controlled-for-semester">Controlled for Semester</a></li>
+  </ul></li>
+  <li><a href="#trainee-drivers" id="toc-trainee-drivers" class="nav-link" data-scroll-target="#trainee-drivers">2. Trainee Drivers</a></li>
+  <li><a href="#timeliness-of-the-bus-prior" id="toc-timeliness-of-the-bus-prior" class="nav-link" data-scroll-target="#timeliness-of-the-bus-prior">3. Timeliness of the Bus Prior</a></li>
+  <li><a href="#number-of-people-on-the-bus" id="toc-number-of-people-on-the-bus" class="nav-link" data-scroll-target="#number-of-people-on-the-bus">4. Number of People on the Bus</a></li>
+  <li><a href="#day-of-the-week-monday-wednesday-thursday" id="toc-day-of-the-week-monday-wednesday-thursday" class="nav-link" data-scroll-target="#day-of-the-week-monday-wednesday-thursday">5. Day of the Week (Monday, Wednesday, Thursday)</a></li>
+  <li><a href="#semester" id="toc-semester" class="nav-link" data-scroll-target="#semester">6. Semester</a>
+  <ul class="collapse">
+  <li><a href="#controlled-for-trainee-drivers-non-trainee-only" id="toc-controlled-for-trainee-drivers-non-trainee-only" class="nav-link" data-scroll-target="#controlled-for-trainee-drivers-non-trainee-only">Controlled for Trainee Drivers (Non-Trainee Only)</a></li>
+  </ul></li>
+  <li><a href="#summary-of-primary-hypothesis-tests" id="toc-summary-of-primary-hypothesis-tests" class="nav-link" data-scroll-target="#summary-of-primary-hypothesis-tests">Summary of Primary Hypothesis Tests</a></li>
+  <li><a href="#random-forest-variable-importance-verification" id="toc-random-forest-variable-importance-verification" class="nav-link" data-scroll-target="#random-forest-variable-importance-verification">Random Forest Variable Importance Verification</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./data_profiling.html">Data Analysis</a></li><li class="breadcrumb-item"><a href="./hypothesis_testing.html">Statistical Modelling</a></li><li class="breadcrumb-item"><a href="./hypothesis_testing.html">Inference</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">Inference (Hypothesis Testing)</h1>
+<h1 class="title">Statistical Inference</h1>
 </div>
 
 
@@ -209,21 +296,515 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<script>
-   // TODO: Update the JSON file paths to match your exported Altair/Vega-Lite dashboard specifications
-  vegaEmbed('#chart3', './charts/scatter_placeholder.json', {
-    renderer: 'svg',
-    actions: false,
-  })
-</script>
-<div id="chart3">
+<p>For all primary hypothesis tests below, a significance level of <span class="math inline">\(\alpha = 0.05\)</span> is used. Because six primary hypothesis tests are conducted, I applied the strictest multiple testing correction using Bonferroni correction (<span class="math inline">\(n = 6\)</span>) to any statistically significant results to control for the inflated family-wise false-positive rate.</p>
+<section id="weather-clear-vs.-rainy-days" class="level2">
+<h2 class="anchored" data-anchor-id="weather-clear-vs.-rainy-days">1. Weather (Clear vs.&nbsp;Rainy Days)</h2>
+<p>The Wilcoxon rank-sum test was conducted, as the arrival delay response variable is quantitative and non-parametric, and the weather predictor is categorical with two groups.</p>
+<p><strong>Hypotheses</strong></p>
+<ul>
+<li><span class="math inline">\(H_0\)</span>: The distribution of arrival delay is the same on clear days and rainy days.</li>
+<li><span class="math inline">\(H_A\)</span>: The distribution of arrival delay differs between clear days and rainy days.</li>
+</ul>
+<p><strong>Assumptions</strong></p>
+<ol type="1">
+<li>Assume arrival delay observations are independent of one another.</li>
+<li>Arrival delay satisfies the ordinal condition.</li>
+</ol>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>test_weather <span class="ot">&lt;-</span> <span class="fu">wilcox.test</span>(delay_minutes <span class="sc">~</span> weather, <span class="at">data =</span> bus_raining_combined)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>test_weather</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Wilcoxon rank sum test with continuity correction
 
+data:  delay_minutes by weather
+W = 452, p-value = 0.7512
+alternative hypothesis: true location shift is not equal to 0</code></pre>
 </div>
-<p>TODO: Update the dashboard caption accordingly</p>
-<p>TODO: Explain the significance of the dashboard</p>
-<p>TODO: Explain the instructions of the dashboard</p>
+</div>
+<div class="callout callout-style-simple callout-note no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Conclusion:</strong> As the p-value (<span class="math inline">\(0.7512\)</span>) is greater than <span class="math inline">\(0.05\)</span>, we fail to reject the null hypothesis. Therefore, arrival delays do not significantly differ between clear and rainy days.</p>
+</div>
+</div>
+</div>
+<section id="controlled-for-semester" class="level3">
+<h3 class="anchored" data-anchor-id="controlled-for-semester">Controlled for Semester</h3>
+<p>The same test was conducted separately for each semester after subsetting to observe whether the significance changes when controlling for semester.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>test_weather_s1 <span class="ot">&lt;-</span> <span class="fu">wilcox.test</span>(delay_minutes <span class="sc">~</span> weather, <span class="at">data =</span> <span class="fu">filter</span>(bus_raining_combined, semester <span class="sc">==</span> <span class="st">"first"</span>), <span class="at">exact =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>test_weather_s1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Wilcoxon rank sum test with continuity correction
+
+data:  delay_minutes by weather
+W = 122, p-value = 0.8332
+alternative hypothesis: true location shift is not equal to 0</code></pre>
+</div>
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>test_weather_s2 <span class="ot">&lt;-</span> <span class="fu">wilcox.test</span>(delay_minutes <span class="sc">~</span> weather, <span class="at">data =</span> <span class="fu">filter</span>(bus_raining_combined, semester <span class="sc">==</span> <span class="st">"second"</span>), <span class="at">exact =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>test_weather_s2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Wilcoxon rank sum test with continuity correction
+
+data:  delay_minutes by weather
+W = 96, p-value = 0.3407
+alternative hypothesis: true location shift is not equal to 0</code></pre>
+</div>
+</div>
+<div class="callout callout-style-simple callout-note no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Conclusion:</strong> As the p-value is greater than <span class="math inline">\(0.05\)</span> in both tests (first semester: <span class="math inline">\(0.8332\)</span>; second semester: <span class="math inline">\(0.3407\)</span>), we fail to reject the null hypothesis in each test. Therefore, arrival delays do not significantly differ between clear and rainy days in either semester.</p>
+</div>
+</div>
+</div>
+<hr>
+</section>
+</section>
+<section id="trainee-drivers" class="level2">
+<h2 class="anchored" data-anchor-id="trainee-drivers">2. Trainee Drivers</h2>
+<p>The Wilcoxon rank-sum test was conducted, as the arrival delay response variable is quantitative and non-parametric, and the trainee driver predictor is categorical with two groups.</p>
+<p><strong>Hypotheses</strong></p>
+<ul>
+<li><span class="math inline">\(H_0\)</span>: The distribution of arrival delay is the same between trainee drivers and non-trainee drivers.</li>
+<li><span class="math inline">\(H_A\)</span>: The distribution of arrival delay differs between trainee drivers and non-trainee drivers.</li>
+</ul>
+<p><strong>Assumptions</strong></p>
+<ol type="1">
+<li>Assume arrival delay observations are independent of one another.</li>
+<li>Arrival delay satisfies the ordinal condition.</li>
+</ol>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>test_trainee <span class="ot">&lt;-</span> <span class="fu">wilcox.test</span>(delay_minutes <span class="sc">~</span> trainee_driver, <span class="at">data =</span> bus_data_clean)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>test_trainee</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Wilcoxon rank sum test with continuity correction
+
+data:  delay_minutes by trainee_driver
+W = 22.5, p-value = 0.004028
+alternative hypothesis: true location shift is not equal to 0</code></pre>
+</div>
+</div>
+<p><strong>Mean arrival delay for non-trainee drivers</strong></p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(<span class="fu">filter</span>(bus_data_clean, trainee_driver <span class="sc">==</span> <span class="st">"no"</span>)<span class="sc">$</span>delay_minutes)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] -0.4411765</code></pre>
+</div>
+</div>
+<p><strong>Mean arrival delay for trainee drivers</strong></p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(<span class="fu">filter</span>(bus_data_clean, trainee_driver <span class="sc">==</span> <span class="st">"yes"</span>)<span class="sc">$</span>delay_minutes)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 3</code></pre>
+</div>
+</div>
+<div class="callout callout-style-simple callout-tip no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Conclusion:</strong> As the p-value (<span class="math inline">\(0.004028\)</span>) is less than <span class="math inline">\(0.05\)</span>, we reject the null hypothesis. Arrival delays significantly differ between trainee drivers and non-trainee drivers; trainee drivers tend to arrive significantly later (~3.5 min later on average).</p>
+</div>
+</div>
+</div>
+<p><strong>Multiple Testing Correction (Bonferroni, <span class="math inline">\(n = 6\)</span>)</strong></p>
+<p>Since the p-value is significant, the Bonferroni correction is applied to control for the inflated family-wise false-positive rate.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>p_adj_trainee <span class="ot">&lt;-</span> <span class="fu">p.adjust</span>(test_trainee<span class="sc">$</span>p.value, <span class="at">method =</span> <span class="st">"bonferroni"</span>, <span class="at">n =</span> <span class="dv">6</span>)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>p_adj_trainee</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.02416854</code></pre>
+</div>
+</div>
+<div class="callout callout-style-simple callout-tip no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Conclusion:</strong> Even under the strictest multiple testing correction (Bonferroni), the adjusted p-value (<span class="math inline">\(0.02417\)</span>) remains below <span class="math inline">\(0.05\)</span>, so this significance holds.</p>
+</div>
+</div>
+</div>
+<hr>
+</section>
+<section id="timeliness-of-the-bus-prior" class="level2">
+<h2 class="anchored" data-anchor-id="timeliness-of-the-bus-prior">3. Timeliness of the Bus Prior</h2>
+<p>The Kruskal-Wallis test was conducted, as the arrival delay response variable is quantitative and non-parametric, and the timeliness of arrival of the bus prior predictor is categorical with more than two groups.</p>
+<p><strong>Hypotheses</strong></p>
+<ul>
+<li><span class="math inline">\(H_0\)</span>: The distribution of arrival delay is the same across all groups of timeliness of the bus prior.</li>
+<li><span class="math inline">\(H_A\)</span>: The distribution of arrival delay differs for at least one group of timeliness of the bus prior from the others.</li>
+</ul>
+<p><strong>Assumptions</strong></p>
+<ol type="1">
+<li>Assume arrival delay observations are independent of one another.</li>
+<li>Arrival delay satisfies the ordinal condition.</li>
+</ol>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>test_prev <span class="ot">&lt;-</span> <span class="fu">kruskal.test</span>(delay_minutes <span class="sc">~</span> previous_bus, <span class="at">data =</span> bus_data_clean)</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>test_prev</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Kruskal-Wallis rank sum test
+
+data:  delay_minutes by previous_bus
+Kruskal-Wallis chi-squared = 2.9709, df = 3, p-value = 0.3961</code></pre>
+</div>
+</div>
+<div class="callout callout-style-simple callout-note no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Conclusion:</strong> As the p-value (<span class="math inline">\(0.3961\)</span>) is greater than <span class="math inline">\(0.05\)</span>, we fail to reject the null hypothesis. Arrival delays do not significantly differ across any groups of timeliness of the bus prior.</p>
+</div>
+</div>
+</div>
+<hr>
+</section>
+<section id="number-of-people-on-the-bus" class="level2">
+<h2 class="anchored" data-anchor-id="number-of-people-on-the-bus">4. Number of People on the Bus</h2>
+<p>The Spearman test was conducted, as the arrival delay response variable is quantitative and non-parametric, and the number of people on the bus at arrival predictor is quantitative.</p>
+<p><strong>Hypotheses</strong></p>
+<ul>
+<li><span class="math inline">\(H_0\)</span>: There is no monotonic association between arrival delay and the number of people on the bus at arrival.</li>
+<li><span class="math inline">\(H_A\)</span>: There is a monotonic association between arrival delay and the number of people on the bus at arrival.</li>
+</ul>
+<p><strong>Assumptions</strong></p>
+<ol type="1">
+<li>Assume arrival delay observations are independent of one another.</li>
+<li>Both arrival delay and number of people on the bus at arrival satisfy the ordinal condition.</li>
+<li>The monotonicity assumption does not hold, as the relationship is mostly flat. <em>(Note: using the p-value to test for monotonic association remains valid.)</em></li>
+</ol>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>test_people <span class="ot">&lt;-</span> <span class="fu">cor.test</span>(bus_data_clean<span class="sc">$</span>num_people, bus_data_clean<span class="sc">$</span>delay_minutes, <span class="at">method =</span> <span class="st">"spearman"</span>, <span class="at">exact =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>test_people</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Spearman's rank correlation rho
+
+data:  bus_data_clean$num_people and bus_data_clean$delay_minutes
+S = 3966.4, p-value = 0.2799
+alternative hypothesis: true rho is not equal to 0
+sample estimates:
+      rho 
+0.2003228 </code></pre>
+</div>
+</div>
+<div class="callout callout-style-simple callout-note no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Conclusion:</strong> As the p-value (<span class="math inline">\(0.2799\)</span>) is greater than <span class="math inline">\(0.05\)</span>, we fail to reject the null hypothesis. There is no significant monotonic association between arrival delay and the number of people on the bus at the time of arrival.</p>
+</div>
+</div>
+</div>
+<hr>
+</section>
+<section id="day-of-the-week-monday-wednesday-thursday" class="level2">
+<h2 class="anchored" data-anchor-id="day-of-the-week-monday-wednesday-thursday">5. Day of the Week (Monday, Wednesday, Thursday)</h2>
+<p>The Kruskal-Wallis test was conducted, as the arrival delay response variable is quantitative and non-parametric, and the day of the week predictor is categorical with more than two groups.</p>
+<p><strong>Hypotheses</strong></p>
+<ul>
+<li><span class="math inline">\(H_0\)</span>: The distribution of arrival delay is the same across trips on Monday, Wednesday, and Thursday.</li>
+<li><span class="math inline">\(H_A\)</span>: The distribution of arrival delay differs for at least one of Monday, Wednesday, and Thursday from the others.</li>
+</ul>
+<p><strong>Assumptions</strong></p>
+<ol type="1">
+<li>Assume arrival delay observations are independent of one another.</li>
+<li>Arrival delay satisfies the ordinal condition.</li>
+</ol>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>bus_DoW_filtered <span class="ot">&lt;-</span> bus_data_clean <span class="sc">|&gt;</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span>(day_of_week <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Tuesday"</span>, <span class="st">"Friday"</span>)))</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>test_dow <span class="ot">&lt;-</span> <span class="fu">kruskal.test</span>(delay_minutes <span class="sc">~</span> day_of_week, <span class="at">data =</span> bus_DoW_filtered)</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>test_dow</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Kruskal-Wallis rank sum test
+
+data:  delay_minutes by day_of_week
+Kruskal-Wallis chi-squared = 2.2738, df = 2, p-value = 0.3208</code></pre>
+</div>
+</div>
+<div class="callout callout-style-simple callout-note no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Conclusion:</strong> As the p-value (<span class="math inline">\(0.3208\)</span>) is greater than <span class="math inline">\(0.05\)</span>, we fail to reject the null hypothesis. Arrival delays do not significantly differ between trips on Monday, Wednesday, and Thursday.</p>
+</div>
+</div>
+</div>
+<hr>
+</section>
+<section id="semester" class="level2">
+<h2 class="anchored" data-anchor-id="semester">6. Semester</h2>
+<p>The Wilcoxon rank-sum test was conducted, as the arrival delay response variable is quantitative and non-parametric, and the semester predictor is categorical with two groups.</p>
+<p><strong>Hypotheses</strong></p>
+<ul>
+<li><span class="math inline">\(H_0\)</span>: The distribution of arrival delay is the same in the first and second semesters.</li>
+<li><span class="math inline">\(H_A\)</span>: The distribution of arrival delay differs between the first and second semesters.</li>
+</ul>
+<p><strong>Assumptions</strong></p>
+<ol type="1">
+<li>Assume arrival delay observations are independent of one another.</li>
+<li>Arrival delay satisfies the ordinal condition.</li>
+</ol>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>test_sem <span class="ot">&lt;-</span> <span class="fu">wilcox.test</span>(delay_minutes <span class="sc">~</span> semester, <span class="at">data =</span> bus_data_clean, <span class="at">exact =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>test_sem</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Wilcoxon rank sum test with continuity correction
+
+data:  delay_minutes by semester
+W = 1045.5, p-value = 1.538e-05
+alternative hypothesis: true location shift is not equal to 0</code></pre>
+</div>
+</div>
+<p><strong>Mean arrival delay for trips in the first semester</strong></p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(<span class="fu">filter</span>(bus_data_clean, semester <span class="sc">==</span> <span class="st">"first"</span>)<span class="sc">$</span>delay_minutes)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.5675676</code></pre>
+</div>
+</div>
+<p><strong>Mean arrival delay for trips in the second semester</strong></p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(<span class="fu">filter</span>(bus_data_clean, semester <span class="sc">==</span> <span class="st">"second"</span>)<span class="sc">$</span>delay_minutes)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] -1.166667</code></pre>
+</div>
+</div>
+<div class="callout callout-style-simple callout-tip no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Conclusion:</strong> As the p-value (<span class="math inline">\(1.538\times 10^{-5}\)</span>) is less than <span class="math inline">\(0.05\)</span>, we reject the null hypothesis. Therefore, arrival delays differ significantly between the first and second semester; trips in the second semester tend to arrive earlier (~1.5 min earlier on average) than trips in the first semester.</p>
+</div>
+</div>
+</div>
+<p><strong>Multiple Testing Correction (Bonferroni, <span class="math inline">\(n = 6\)</span>)</strong></p>
+<p>Since the p-value is significant, the Bonferroni correction is applied to control for the inflated family-wise false-positive rate.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>p_adj_sem <span class="ot">&lt;-</span> <span class="fu">p.adjust</span>(test_sem<span class="sc">$</span>p.value, <span class="at">method =</span> <span class="st">"bonferroni"</span>, <span class="at">n =</span> <span class="dv">6</span>)</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>p_adj_sem</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 9.22913e-05</code></pre>
+</div>
+</div>
+<div class="callout callout-style-simple callout-tip no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Conclusion:</strong> Even under the strictest multiple testing correction (Bonferroni), the adjusted p-value (<span class="math inline">\(9.229\times 10^{-5}\)</span>) remains below <span class="math inline">\(0.05\)</span>, so this significance holds.</p>
+</div>
+</div>
+</div>
+<section id="controlled-for-trainee-drivers-non-trainee-only" class="level3">
+<h3 class="anchored" data-anchor-id="controlled-for-trainee-drivers-non-trainee-only">Controlled for Trainee Drivers (Non-Trainee Only)</h3>
+<p>The same test was then conducted on the sample with only non-trainee drivers to observe whether this significance holds after controlling for trainee drivers.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>test_sem_notrainee <span class="ot">&lt;-</span> <span class="fu">wilcox.test</span>(delay_minutes <span class="sc">~</span> semester, <span class="at">data =</span> <span class="fu">filter</span>(bus_data_clean, trainee_driver <span class="sc">==</span> <span class="st">"no"</span>), <span class="at">exact =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>test_sem_notrainee</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Wilcoxon rank sum test with continuity correction
+
+data:  delay_minutes by semester
+W = 869.5, p-value = 0.0001933
+alternative hypothesis: true location shift is not equal to 0</code></pre>
+</div>
+</div>
+<p><strong>Multiple Testing Correction (Bonferroni, <span class="math inline">\(n = 6\)</span>)</strong></p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>p_adj_sem_notrainee <span class="ot">&lt;-</span> <span class="fu">p.adjust</span>(test_sem_notrainee<span class="sc">$</span>p.value, <span class="at">method =</span> <span class="st">"bonferroni"</span>, <span class="at">n =</span> <span class="dv">6</span>)</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>p_adj_sem_notrainee</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.00116009</code></pre>
+</div>
+</div>
+<div class="callout callout-style-simple callout-tip no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Conclusion:</strong> As the adjusted p-value (<span class="math inline">\(0.00116\)</span>) is less than <span class="math inline">\(0.05\)</span>, even after controlling for trainee drivers and applying the strictest multiple testing correction (Bonferroni), the significance holds.</p>
+</div>
+</div>
+</div>
+<hr>
+</section>
+</section>
+<section id="summary-of-primary-hypothesis-tests" class="level2">
+<h2 class="anchored" data-anchor-id="summary-of-primary-hypothesis-tests">Summary of Primary Hypothesis Tests</h2>
+<div class="cell" data-tbl-cap="Summary of the six primary hypothesis tests (α = 0.05)">
+<div class="cell-output-display">
+<table class="table table-striped table-condensed caption-top table-sm small">
+<caption>Summary of the six primary hypothesis tests (α = 0.05)</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Test</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Method</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1. Weather (Clear vs. Rainy)</td>
+<td style="text-align: left;">Wilcoxon rank-sum</td>
+<td style="text-align: left;">Fail to reject H0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2. Trainee Driver</td>
+<td style="text-align: left;">Wilcoxon rank-sum</td>
+<td style="text-align: left;">Reject H0 (p_adj &lt; 0.05)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">3. Prior Bus Timeliness</td>
+<td style="text-align: left;">Kruskal-Wallis</td>
+<td style="text-align: left;">Fail to reject H0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">4. Number of People</td>
+<td style="text-align: left;">Spearman correlation</td>
+<td style="text-align: left;">Fail to reject H0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">5. Day of Week (Mon/Wed/Thu)</td>
+<td style="text-align: left;">Kruskal-Wallis</td>
+<td style="text-align: left;">Fail to reject H0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">6. Semester</td>
+<td style="text-align: left;">Wilcoxon rank-sum</td>
+<td style="text-align: left;">Reject H0 (p_adj &lt; 0.05)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<hr>
+</section>
+<section id="random-forest-variable-importance-verification" class="level2">
+<h2 class="anchored" data-anchor-id="random-forest-variable-importance-verification">Random Forest Variable Importance Verification</h2>
+<p>To further verify the relative importance of each predictor in explaining arrival delay, a random forest model was fitted. The variables <code>num_people</code> and <code>day_of_week</code> were removed because they are only non-NA during the second semester, and <code>arrival_time</code> was excluded as it directly determines <code>delay_minutes</code>.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(randomForest)</span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>bus_data_small <span class="ot">&lt;-</span> bus_raining_combined <span class="sc">|&gt;</span></span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>arrival_time, <span class="sc">-</span>num_people, <span class="sc">-</span>day_of_week) <span class="sc">|&gt;</span></span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">na.omit</span>()</span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">9</span>)</span>
+<span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a>rf_model <span class="ot">&lt;-</span> <span class="fu">randomForest</span>(</span>
+<span id="cb33-9"><a href="#cb33-9" aria-hidden="true" tabindex="-1"></a>  delay_minutes <span class="sc">~</span> .,</span>
+<span id="cb33-10"><a href="#cb33-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> bus_data_small,</span>
+<span id="cb33-11"><a href="#cb33-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">ntree =</span> <span class="dv">1000</span>,</span>
+<span id="cb33-12"><a href="#cb33-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">mtry =</span> <span class="dv">2</span>,</span>
+<span id="cb33-13"><a href="#cb33-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">importance =</span> <span class="cn">TRUE</span></span>
+<span id="cb33-14"><a href="#cb33-14" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb33-15"><a href="#cb33-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-16"><a href="#cb33-16" aria-hidden="true" tabindex="-1"></a><span class="fu">varImpPlot</span>(rf_model, <span class="at">type =</span> <span class="dv">1</span>, <span class="at">main =</span> <span class="st">"Variable Importance for Arrival Delay"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="hypothesis_testing_files/figure-html/unnamed-chunk-18-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>imp <span class="ot">&lt;-</span> <span class="fu">importance</span>(rf_model, <span class="at">type =</span> <span class="dv">1</span>)</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>imp[<span class="fu">order</span>(imp[, <span class="dv">1</span>], <span class="at">decreasing =</span> <span class="cn">TRUE</span>), , drop <span class="ot">=</span> <span class="cn">FALSE</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>                 %IncMSE
+semester       30.555159
+trainee_driver  9.577440
+previous_bus   -3.581052
+weather        -8.165939</code></pre>
+</div>
+</div>
+<p>From the variable importance plot and table, we can see that <code>trainee_driver</code> and <code>semester</code> are the most important predictors of arrival delay, which aligns with the results of the hypothesis tests above.</p>
 
 
+</section>
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

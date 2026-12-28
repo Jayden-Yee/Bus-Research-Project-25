@@ -88,7 +88,8 @@ ggduo(
   bus_raining_combined,
   columnsX = c("weather", "trainee_driver", "previous_bus"),
   columnsY = "delay_minutes",
-  mapping = aes(colour = semester)
+  mapping = aes(colour = semester),
+  legend = c(1, 3)
 )
 
 # Check counts of each category of variables of interest across semesters

@@ -1,20 +1,293 @@
 ---
-title: "Inference (Hypothesis Testing)"
+title: "Statistical Inference"
+execute:
+  warning: false
+  message: false
 ---
 
+For all primary hypothesis tests below, a significance level of $\alpha = 0.05$ is used. Because six primary hypothesis tests are conducted, I applied the strictest multiple testing correction using Bonferroni correction ($n = 6$) to any statistically significant results to control for the inflated family-wise false-positive rate.
 
-<script>
-   // TODO: Update the JSON file paths to match your exported Altair/Vega-Lite dashboard specifications
-  vegaEmbed('#chart3', './charts/scatter_placeholder.json', {
-    renderer: 'svg',
-    actions: false,
-  })
-</script>
+```{r}
+#| echo: false
+library(dplyr)
+library(readr)
+library(knitr)
+library(kableExtra)
 
-<div id="chart3"></div>
+bus_data_clean <- read_csv("../bus_data_files/data/bus_data_clean.csv", show_col_types = FALSE)
+bus_raining_combined <- bus_data_clean |>
+  mutate(weather = recode(weather,
+                          "light rain" = "raining",
+                          "medium rain" = "raining"))
+```
 
-TODO: Update the dashboard caption accordingly
+## 1. Weather (Clear vs. Rainy Days)
+The Wilcoxon rank-sum test was conducted, as the arrival delay response variable is quantitative and non-parametric, and the weather predictor is categorical with two groups.
 
-TODO: Explain the significance of the dashboard
- 
-TODO: Explain the instructions of the dashboard
+**Hypotheses**
+
+- $H_0$: The distribution of arrival delay is the same on clear days and rainy days.
+- $H_A$: The distribution of arrival delay differs between clear days and rainy days.
+
+**Assumptions**
+
+1. Assume arrival delay observations are independent of one another.
+2. Arrival delay satisfies the ordinal condition.
+
+```{r}
+test_weather <- wilcox.test(delay_minutes ~ weather, data = bus_raining_combined)
+test_weather
+```
+
+::: {.callout-note appearance="minimal"}
+**Conclusion:** As the p-value ($`r signif(test_weather$p.value, 4)`$) is greater than $0.05$, we fail to reject the null hypothesis. Therefore, arrival delays do not significantly differ between clear and rainy days.
+:::
+
+### Controlled for Semester
+The same test was conducted separately for each semester after subsetting to observe whether the significance changes when controlling for semester.
+```{r}
+test_weather_s1 <- wilcox.test(delay_minutes ~ weather, data = filter(bus_raining_combined, semester == "first"), exact = FALSE)
+test_weather_s1
+test_weather_s2 <- wilcox.test(delay_minutes ~ weather, data = filter(bus_raining_combined, semester == "second"), exact = FALSE)
+test_weather_s2
+```
+
+::: {.callout-note appearance="minimal"}
+**Conclusion:** As the p-value is greater than $0.05$ in both tests (first semester: $`r signif(test_weather_s1$p.value, 4)`$; second semester: $`r signif(test_weather_s2$p.value, 4)`$), we fail to reject the null hypothesis in each test. Therefore, arrival delays do not significantly differ between clear and rainy days in either semester.
+:::
+
+---
+
+## 2. Trainee Drivers
+The Wilcoxon rank-sum test was conducted, as the arrival delay response variable is quantitative and non-parametric, and the trainee driver predictor is categorical with two groups.
+
+**Hypotheses**
+
+- $H_0$: The distribution of arrival delay is the same between trainee drivers and non-trainee drivers.
+- $H_A$: The distribution of arrival delay differs between trainee drivers and non-trainee drivers.
+
+**Assumptions**
+
+1. Assume arrival delay observations are independent of one another.
+2. Arrival delay satisfies the ordinal condition.
+
+```{r}
+test_trainee <- wilcox.test(delay_minutes ~ trainee_driver, data = bus_data_clean)
+test_trainee
+```
+
+**Mean arrival delay for non-trainee drivers**
+```{r}
+mean(filter(bus_data_clean, trainee_driver == "no")$delay_minutes)
+```
+
+**Mean arrival delay for trainee drivers**
+```{r}
+mean(filter(bus_data_clean, trainee_driver == "yes")$delay_minutes)
+```
+
+::: {.callout-tip appearance="minimal"}
+**Conclusion:** As the p-value ($`r signif(test_trainee$p.value, 4)`$) is less than $0.05$, we reject the null hypothesis. Arrival delays significantly differ between trainee drivers and non-trainee drivers; trainee drivers tend to arrive significantly later (~3.5 min later on average).
+:::
+
+**Multiple Testing Correction (Bonferroni, $n = 6$)**
+
+Since the p-value is significant, the Bonferroni correction is applied to control for the inflated family-wise false-positive rate.
+```{r}
+p_adj_trainee <- p.adjust(test_trainee$p.value, method = "bonferroni", n = 6)
+p_adj_trainee
+```
+
+::: {.callout-tip appearance="minimal"}
+**Conclusion:** Even under the strictest multiple testing correction (Bonferroni), the adjusted p-value ($`r signif(p_adj_trainee, 4)`$) remains below $0.05$, so this significance holds.
+:::
+
+---
+
+## 3. Timeliness of the Bus Prior
+The Kruskal-Wallis test was conducted, as the arrival delay response variable is quantitative and non-parametric, and the timeliness of arrival of the bus prior predictor is categorical with more than two groups.
+
+**Hypotheses**
+
+- $H_0$: The distribution of arrival delay is the same across all groups of timeliness of the bus prior.
+- $H_A$: The distribution of arrival delay differs for at least one group of timeliness of the bus prior from the others.
+
+**Assumptions**
+
+1. Assume arrival delay observations are independent of one another.
+2. Arrival delay satisfies the ordinal condition.
+
+```{r}
+test_prev <- kruskal.test(delay_minutes ~ previous_bus, data = bus_data_clean)
+test_prev
+```
+
+::: {.callout-note appearance="minimal"}
+**Conclusion:** As the p-value ($`r signif(test_prev$p.value, 4)`$) is greater than $0.05$, we fail to reject the null hypothesis. Arrival delays do not significantly differ across any groups of timeliness of the bus prior.
+:::
+
+---
+
+## 4. Number of People on the Bus
+The Spearman test was conducted, as the arrival delay response variable is quantitative and non-parametric, and the number of people on the bus at arrival predictor is quantitative.
+
+**Hypotheses**
+
+- $H_0$: There is no monotonic association between arrival delay and the number of people on the bus at arrival.
+- $H_A$: There is a monotonic association between arrival delay and the number of people on the bus at arrival.
+
+**Assumptions**
+
+1. Assume arrival delay observations are independent of one another.
+2. Both arrival delay and number of people on the bus at arrival satisfy the ordinal condition.
+3. The monotonicity assumption does not hold, as the relationship is mostly flat. *(Note: using the p-value to test for monotonic association remains valid.)*
+
+```{r}
+test_people <- cor.test(bus_data_clean$num_people, bus_data_clean$delay_minutes, method = "spearman", exact = FALSE)
+test_people
+```
+
+::: {.callout-note appearance="minimal"}
+**Conclusion:** As the p-value ($`r signif(test_people$p.value, 4)`$) is greater than $0.05$, we fail to reject the null hypothesis. There is no significant monotonic association between arrival delay and the number of people on the bus at the time of arrival.
+:::
+
+---
+
+## 5. Day of the Week (Monday, Wednesday, Thursday)
+The Kruskal-Wallis test was conducted, as the arrival delay response variable is quantitative and non-parametric, and the day of the week predictor is categorical with more than two groups.
+
+**Hypotheses**
+
+- $H_0$: The distribution of arrival delay is the same across trips on Monday, Wednesday, and Thursday.
+- $H_A$: The distribution of arrival delay differs for at least one of Monday, Wednesday, and Thursday from the others.
+
+**Assumptions**
+
+1. Assume arrival delay observations are independent of one another.
+2. Arrival delay satisfies the ordinal condition.
+
+```{r}
+bus_DoW_filtered <- bus_data_clean |>
+  filter(!(day_of_week %in% c("Tuesday", "Friday")))
+
+test_dow <- kruskal.test(delay_minutes ~ day_of_week, data = bus_DoW_filtered)
+test_dow
+```
+
+::: {.callout-note appearance="minimal"}
+**Conclusion:** As the p-value ($`r signif(test_dow$p.value, 4)`$) is greater than $0.05$, we fail to reject the null hypothesis. Arrival delays do not significantly differ between trips on Monday, Wednesday, and Thursday.
+:::
+
+---
+
+## 6. Semester
+The Wilcoxon rank-sum test was conducted, as the arrival delay response variable is quantitative and non-parametric, and the semester predictor is categorical with two groups.
+
+**Hypotheses**
+
+- $H_0$: The distribution of arrival delay is the same in the first and second semesters.
+- $H_A$: The distribution of arrival delay differs between the first and second semesters.
+
+**Assumptions**
+
+1. Assume arrival delay observations are independent of one another.
+2. Arrival delay satisfies the ordinal condition.
+
+```{r}
+test_sem <- wilcox.test(delay_minutes ~ semester, data = bus_data_clean, exact = FALSE)
+test_sem
+```
+
+**Mean arrival delay for trips in the first semester**
+```{r}
+mean(filter(bus_data_clean, semester == "first")$delay_minutes)
+```
+
+**Mean arrival delay for trips in the second semester**
+```{r}
+mean(filter(bus_data_clean, semester == "second")$delay_minutes)
+```
+
+::: {.callout-tip appearance="minimal"}
+**Conclusion:** As the p-value ($`r signif(test_sem$p.value, 4)`$) is less than $0.05$, we reject the null hypothesis. Therefore, arrival delays differ significantly between the first and second semester; trips in the second semester tend to arrive earlier (~1.5 min earlier on average) than trips in the first semester.
+:::
+
+**Multiple Testing Correction (Bonferroni, $n = 6$)**
+
+Since the p-value is significant, the Bonferroni correction is applied to control for the inflated family-wise false-positive rate.
+
+```{r}
+p_adj_sem <- p.adjust(test_sem$p.value, method = "bonferroni", n = 6)
+p_adj_sem
+```
+
+::: {.callout-tip appearance="minimal"}
+**Conclusion:** Even under the strictest multiple testing correction (Bonferroni), the adjusted p-value ($`r signif(p_adj_sem, 4)`$) remains below $0.05$, so this significance holds.
+:::
+
+### Controlled for Trainee Drivers (Non-Trainee Only)
+The same test was then conducted on the sample with only non-trainee drivers to observe whether this significance holds after controlling for trainee drivers.
+```{r}
+test_sem_notrainee <- wilcox.test(delay_minutes ~ semester, data = filter(bus_data_clean, trainee_driver == "no"), exact = FALSE)
+test_sem_notrainee
+```
+
+**Multiple Testing Correction (Bonferroni, $n = 6$)**
+```{r}
+p_adj_sem_notrainee <- p.adjust(test_sem_notrainee$p.value, method = "bonferroni", n = 6)
+p_adj_sem_notrainee
+```
+
+::: {.callout-tip appearance="minimal"}
+**Conclusion:** As the adjusted p-value ($`r signif(p_adj_sem_notrainee, 4)`$) is less than $0.05$, even after controlling for trainee drivers and applying the strictest multiple testing correction (Bonferroni), the significance holds.
+:::
+
+---
+
+## Summary of Primary Hypothesis Tests
+
+```{r}
+#| echo: false
+#| tbl-cap: "Summary of the six primary hypothesis tests (α = 0.05)"
+
+summary_tbl <- data.frame(
+  Test = c("1. Weather (Clear vs. Rainy)", "2. Trainee Driver", "3. Prior Bus Timeliness",
+           "4. Number of People", "5. Day of Week (Mon/Wed/Thu)", "6. Semester"),
+  Method = c("Wilcoxon rank-sum", "Wilcoxon rank-sum", "Kruskal-Wallis",
+             "Spearman correlation", "Kruskal-Wallis", "Wilcoxon rank-sum"),
+  Result = c("Fail to reject H0", "Reject H0 (p_adj < 0.05)", "Fail to reject H0",
+             "Fail to reject H0", "Fail to reject H0", "Reject H0 (p_adj < 0.05)")
+)
+
+kable(summary_tbl, align = "l") |>
+  kable_styling(bootstrap_options = c("striped", "condensed"), full_width = FALSE)
+```
+
+---
+
+## Random Forest Variable Importance Verification
+
+To further verify the relative importance of each predictor in explaining arrival delay, a random forest model was fitted. The variables `num_people` and `day_of_week` were removed because they are only non-NA during the second semester, and `arrival_time` was excluded as it directly determines `delay_minutes`.
+
+```{r}
+library(randomForest)
+
+bus_data_small <- bus_raining_combined |>
+  select(-arrival_time, -num_people, -day_of_week) |>
+  na.omit()
+
+set.seed(9)
+rf_model <- randomForest(
+  delay_minutes ~ .,
+  data = bus_data_small,
+  ntree = 1000,
+  mtry = 2,
+  importance = TRUE
+)
+
+varImpPlot(rf_model, type = 1, main = "Variable Importance for Arrival Delay")
+imp <- importance(rf_model, type = 1)
+imp[order(imp[, 1], decreasing = TRUE), , drop = FALSE]
+```
+
+From the variable importance plot and table, we can see that `trainee_driver` and `semester` are the most important predictors of arrival delay, which aligns with the results of the hypothesis tests above.
