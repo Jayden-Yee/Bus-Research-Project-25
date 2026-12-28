@@ -1,20 +1,42 @@
 ---
 title: "Statistical Prediction"
+execute:
+  warning: false
+  message: false
 ---
 
+```{r}
+#| echo: false
+library(readr)
+library(dplyr)
 
-<script>
-   // TODO: Update the JSON file paths to match your exported Altair/Vega-Lite dashboard specifications
-  vegaEmbed('#chart3', './charts/scatter_placeholder.json', {
-    renderer: 'svg',
-    actions: false,
-  })
-</script>
+bus_data_clean <- read_csv("../bus_data_files/data/bus_data_clean.csv", show_col_types = FALSE)
+```
 
-<div id="chart3"></div>
+## 95% Prediction Intervals for Future Arrival Delays
 
-TODO: Update the dashboard caption accordingly
+To estimate the expected range of future arrival delays for the Route 25 bus at the scheduled 6:12 AM time slot, I calculated the 95% prediction interval using the 2.5th and 97.5th percentiles with the sample collected.
 
-TODO: Explain the significance of the dashboard
- 
-TODO: Explain the instructions of the dashboard
+### All Observations (Both Semesters)
+
+```{r}
+pi_all <- quantile(bus_data_clean$delay_minutes, probs = c(0.025, 0.975))
+pi_all
+```
+
+::: {.callout-note appearance="minimal"}
+**Conclusion:** Using all the data from both semesters, the 95% prediction interval for arrival delay is $[-3, 4.2]$ minutes. In other words, we expect 95% of future bus trips at this time and location to arrive between 3 minutes early and 4.2 minutes late (between 6:09 AM and 6:16 AM).
+:::
+
+### Second Semester Only (Current Schedule)
+
+The adjusted second semester schedule for the bus prior (6:00 AM → 5:57 AM) may be a better indicator of what future bus arrival times we may see for the 6:12 AM Route 25 bus, so the 95% prediction interval was also computed using only second semester observations.
+
+```{r}
+pi_s2 <- quantile(filter(bus_data_clean, semester == "second")$delay_minutes, probs = c(0.025, 0.975))
+pi_s2
+```
+
+::: {.callout-note appearance="minimal"}
+**Conclusion:** Using only arrival times in the second semester, the 95% prediction interval for arrival delay narrows to $[-3, 0.125]$ minutes. In other words, we expect 95% of future bus trips at this time and location to arrive between 3 minutes early and 0.125 minutes late (between 6:09 and 6:12).
+:::

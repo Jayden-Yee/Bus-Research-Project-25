@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -78,6 +113,35 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -184,8 +248,18 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#prediction-intervals-for-future-arrival-delays" id="toc-prediction-intervals-for-future-arrival-delays" class="nav-link active" data-scroll-target="#prediction-intervals-for-future-arrival-delays">95% Prediction Intervals for Future Arrival Delays</a>
+  <ul class="collapse">
+  <li><a href="#all-observations-both-semesters" id="toc-all-observations-both-semesters" class="nav-link" data-scroll-target="#all-observations-both-semesters">All Observations (Both Semesters)</a></li>
+  <li><a href="#second-semester-only-current-schedule" id="toc-second-semester-only-current-schedule" class="nav-link" data-scroll-target="#second-semester-only-current-schedule">Second Semester Only (Current Schedule)</a></li>
+  </ul></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -209,21 +283,61 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<script>
-   // TODO: Update the JSON file paths to match your exported Altair/Vega-Lite dashboard specifications
-  vegaEmbed('#chart3', './charts/scatter_placeholder.json', {
-    renderer: 'svg',
-    actions: false,
-  })
-</script>
-<div id="chart3">
-
+<section id="prediction-intervals-for-future-arrival-delays" class="level2">
+<h2 class="anchored" data-anchor-id="prediction-intervals-for-future-arrival-delays">95% Prediction Intervals for Future Arrival Delays</h2>
+<p>To estimate the expected range of future arrival delays for the Route 25 bus at the scheduled 6:12 AM time slot, I calculated the 95% prediction interval using the 2.5th and 97.5th percentiles with the sample collected.</p>
+<section id="all-observations-both-semesters" class="level3">
+<h3 class="anchored" data-anchor-id="all-observations-both-semesters">All Observations (Both Semesters)</h3>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>pi_all <span class="ot">&lt;-</span> <span class="fu">quantile</span>(bus_data_clean<span class="sc">$</span>delay_minutes, <span class="at">probs =</span> <span class="fu">c</span>(<span class="fl">0.025</span>, <span class="fl">0.975</span>))</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>pi_all</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code> 2.5% 97.5% 
+ -3.0   4.2 </code></pre>
 </div>
-<p>TODO: Update the dashboard caption accordingly</p>
-<p>TODO: Explain the significance of the dashboard</p>
-<p>TODO: Explain the instructions of the dashboard</p>
+</div>
+<div class="callout callout-style-simple callout-note no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Conclusion:</strong> Using all the data from both semesters, the 95% prediction interval for arrival delay is <span class="math inline">\([-3, 4.2]\)</span> minutes. In other words, we expect 95% of future bus trips at this time and location to arrive between 3 minutes early and 4.2 minutes late (between 6:09 AM and 6:16 AM).</p>
+</div>
+</div>
+</div>
+</section>
+<section id="second-semester-only-current-schedule" class="level3">
+<h3 class="anchored" data-anchor-id="second-semester-only-current-schedule">Second Semester Only (Current Schedule)</h3>
+<p>The adjusted second semester schedule for the bus prior (6:00 AM → 5:57 AM) may be a better indicator of what future bus arrival times we may see for the 6:12 AM Route 25 bus, so the 95% prediction interval was also computed using only second semester observations.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>pi_s2 <span class="ot">&lt;-</span> <span class="fu">quantile</span>(<span class="fu">filter</span>(bus_data_clean, semester <span class="sc">==</span> <span class="st">"second"</span>)<span class="sc">$</span>delay_minutes, <span class="at">probs =</span> <span class="fu">c</span>(<span class="fl">0.025</span>, <span class="fl">0.975</span>))</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>pi_s2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>  2.5%  97.5% 
+-3.000  0.125 </code></pre>
+</div>
+</div>
+<div class="callout callout-style-simple callout-note no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Conclusion:</strong> Using only arrival times in the second semester, the 95% prediction interval for arrival delay narrows to <span class="math inline">\([-3, 0.125]\)</span> minutes. In other words, we expect 95% of future bus trips at this time and location to arrive between 3 minutes early and 0.125 minutes late (between 6:09 and 6:12).</p>
+</div>
+</div>
+</div>
 
 
+</section>
+</section>
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
