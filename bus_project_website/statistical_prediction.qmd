@@ -30,7 +30,7 @@ pi_all
 
 ### Second Semester Only (Current Schedule)
 
-The adjusted second semester schedule for the bus prior (6:00 AM → 5:57 AM) may be a better indicator of what future bus arrival times we may see for the 6:12 AM Route 25 bus, so the 95% prediction interval was also computed using only second semester observations.
+The most recent adjusted second semester schedule for the bus prior (6:00 AM → 5:57 AM) may be a better indicator of what future bus arrival times we may see for the 6:12 AM Route 25 bus, so the 95% prediction interval was also computed using only second semester observations.
 
 ```{r}
 pi_s2 <- quantile(filter(bus_data_clean, semester == "second")$delay_minutes, probs = c(0.025, 0.975))

@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Exploratory Data Analysis – Morning Bus Arrival Delay Analysis</title>
+<title>Exploratory Data Analysis – Route 25 Bus Arrival Delay Analysis</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -105,7 +105,7 @@ ul.task-list li input[type="checkbox"] {
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
-      <a href="./">Morning Bus Arrival Delay Analysis</a> 
+      <a href="./">Route 25 Bus Arrival Delay Analysis</a> 
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -217,7 +217,7 @@ ul.task-list li input[type="checkbox"] {
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="charts/plot_2.png" class="img-fluid figure-img" style="width:100.0%"></p>
-<figcaption>From here, there seems to be a significant difference in arrival delay between trainee drivers and non-trainee drivers. There is a potential significant difference in arrival delay between semesters as well, but there is overlap, so this may not be the case. For the rest of the variables, there seems to be no significant difference/relationship with arrival delay.</figcaption>
+<figcaption>From here, there seems to be a significant difference in arrival delay between trainee drivers and non-trainee drivers. There is a potential significant difference in arrival delay between semesters as well, but there is overlap, so this may not be the case. Bus trips on days where the bus prior was cancelled also have longer delays compared to the other categories of timeliness of the previous bus, although there’s also some overlap. For the rest of the variables, there seems to be no significant difference/relationship with arrival delay.</figcaption>
 </figure>
 </div>
 <p>Next, I visualized the distribution of arrival delay for the full dataset to see where most of the arrival delays are concentrated.</p>
@@ -227,7 +227,7 @@ ul.task-list li input[type="checkbox"] {
 <figcaption>Most of the bus trips are on time or early with a few trips being late.</figcaption>
 </figure>
 </div>
-<p>As I am interested in the difference in arrival delay between weather conditions with the two magnitudes of rain (light rain and medium rain) converted into the “raining” category, I visualized the distribution of arrival delay between clear and rainy days to see if there is a difference in arrival delay between these weather conditions.</p>
+<p>As I am interested in the difference in arrival delay between weather conditions with the two magnitudes of rain (light rain and medium rain) converted into the “raining” category, I visualized the distribution of arrival delay between clear and rainy days after this conversion to see if there is a difference in arrival delay between these weather conditions.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="charts/plot_4.png" class="img-fluid figure-img" style="width:100.0%"></p>
@@ -252,10 +252,10 @@ ul.task-list li input[type="checkbox"] {
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="charts/plot_8.png" class="img-fluid figure-img" style="width:100.0%"></p>
-<figcaption>There does not seem to be a significant interactive effect between any of the attributes and semester. However, there are some variations in the distributions of arrival delay between the weather conditions when controlled for semester, which may be interesting to confirm in a statistical analysis. In addition, the cancelled trips of the bus prior are associated with a much higher arrival delay in the first semester that may be worth further exploration. Another interesting observation is that there were only trainee drivers in the first semester, so controlling for trainee drivers will be important when performing statistical analysis between arrival delay and semester.</figcaption>
+<figcaption>There seems to be a strong interactive effect between the timeliness of the previous bus and the semester, as there is a large jump in arrival delay between the first and second semesters for “cancelled” previous buses. The cancelled trips of the bus prior are associated with a much higher arrival delay in the first semester compared to the second semester that may be worth further exploration. For the rest of the variables, there does not seem to be a significant interactive effect with semester on arrival delay. However, there are some variations in the distributions of arrival delay between the weather conditions when controlled for semester, which may be interesting to confirm in a statistical analysis. Another interesting observation is that there were only trainee driver observations in the first semester, so controlling for trainee drivers will be important when performing statistical analysis between arrival delay and semester.</figcaption>
 </figure>
 </div>
-<p>Grouping by previous_bus categories and semester, I noticed that there were only two trips that were cancalled for the bus prior in the first semester, so the much higher arrival delay associated with cancelled trips in the first semester may not be a significant finding, but rather a result of sampling variability from the small sample size. In addition, the sample size for late and cancelled trips for the bus prior when grouped by semester are quite small, so performing statistical analysis on these groups may not be appropriate.</p>
+<p>Grouping by <code>previous_bus</code> categories and <code>semester</code>, I noticed that there were only two trips that were cancalled for the bus prior in the first semester, so the much higher arrival delay associated with cancelled trips in the first semester may not be a significant finding, but rather a result of sampling variability from the small sample size. In addition, the sample size for late and cancelled trips for the bus prior when grouped by semester are quite small, so performing statistical analysis on these groups may not be appropriate.</p>
 <div class="cell">
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">

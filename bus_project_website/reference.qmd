@@ -2,13 +2,13 @@
 title: "References"
 ---
 
-This project was built in **R**, rendered as an interactive website using **Quarto** (with **Shinylive** for embedding the interactive distribution profiling app), and published on **GitHub Pages**. Below are the packages used at each stage of the analysis.
+This project was built in **R**, rendered as an interactive website using **Quarto** (with **Shinylive** for embedding the interactive distribution profiling app), and published on **GitHub Pages**. Below are the packages used.
 
 ### Data Wrangling & Cleaning
 - **`arrow`** – Fast reading and writing of CSV files.
 - **`dplyr`** – Data manipulation, filtering, recoding, and summarizing.
 - **`stringr`** – String cleaning and text standardization.
-- **`purrr`** – Iterating over each column for profiling checks.
+- **`purrr`** – Mapping over each column for profiling checks.
 - **`hms`** – Parsing and handling time-of-day (`HH:MM`) values.
 - **`naniar`** – Exploring and visualizing missing data patterns.
 

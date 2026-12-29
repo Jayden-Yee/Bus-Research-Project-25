@@ -64,7 +64,7 @@ In addition, I built a Shiny app that allows for interactive exploration of the 
 
 - Trimmed whitespace in the start and end of all values
 - Converted **"NA"** strings to actual **NA** values
-- Excluded a cancelled trip as only one was cancelled and it would have caused issues in data wrangling and analysis
+- Excluded a cancelled trip as only one was cancelled and it contained almost no data
 - Converted attributes to their correct data type
 - Added two columns (`delay_minutes` and `semester`) that would be important for analysis
 - Renamed **"canceled"** values to the Canadian spelling of **"cancelled"** in the `previous_bus` variable

@@ -5,7 +5,7 @@ project:
     - "profile_report.html"
 
 website:
-  title: "Morning Bus Arrival Delay Analysis" 
+  title: "Route 25 Bus Arrival Delay Analysis" 
   page-navigation: true
   back-to-top-navigation: true
   

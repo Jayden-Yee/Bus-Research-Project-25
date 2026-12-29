@@ -7,13 +7,13 @@ For EDA, I used the cleaned dataset from the data profiling and cleaning step. I
 To begin my EDA, I looked into the relationship between arrival delay and each of the other variables in the dataset.
 ![Plot 1 caption](charts/plot_1.png){width=100%}
 
-![From here, there seems to be a significant difference in arrival delay between trainee drivers and non-trainee drivers. There is a potential significant difference in arrival delay between semesters as well, but there is overlap, so this may not be the case. For the rest of the variables, there seems to be no significant difference/relationship with arrival delay.](charts/plot_2.png){width=100%}
+![From here, there seems to be a significant difference in arrival delay between trainee drivers and non-trainee drivers. There is a potential significant difference in arrival delay between semesters as well, but there is overlap, so this may not be the case. Bus trips on days where the bus prior was cancelled also have longer delays compared to the other categories of timeliness of the previous bus, although there's also some overlap. For the rest of the variables, there seems to be no significant difference/relationship with arrival delay.](charts/plot_2.png){width=100%}
 
 Next, I visualized the distribution of arrival delay for the full dataset to see where most of the arrival delays are concentrated.
 
 ![Most of the bus trips are on time or early with a few trips being late.](charts/plot_3.png){width=100%}
 
-As I am interested in the difference in arrival delay between weather conditions with the two magnitudes of rain (light rain and medium rain) converted into the "raining" category, I visualized the distribution of arrival delay between clear and rainy days to see if there is a difference in arrival delay between these weather conditions.
+As I am interested in the difference in arrival delay between weather conditions with the two magnitudes of rain (light rain and medium rain) converted into the "raining" category, I visualized the distribution of arrival delay between clear and rainy days after this conversion to see if there is a difference in arrival delay between these weather conditions.
 
 ![The distribution of arrival delay is similar between clear and rainy days, so it is unlikely that there is a significant difference in arrival delay between clear and rainy days.](charts/plot_4.png){width=100%}
 
@@ -27,9 +27,9 @@ To gain a better sense of the difference in distribution of arrival delay betwee
 
 I also visualized the distribution of arrival delay for each attribute across the two semesters (that have data in both) to see if there are any potential interactive effects. 
 
-![There does not seem to be a significant interactive effect between any of the attributes and semester. However, there are some variations in the distributions of arrival delay between the weather conditions when controlled for semester, which may be interesting to confirm in a statistical analysis. In addition, the cancelled trips of the bus prior are associated with a much higher arrival delay in the first semester that may be worth further exploration. Another interesting observation is that there were only trainee drivers in the first semester, so controlling for trainee drivers will be important when performing statistical analysis between arrival delay and semester.](charts/plot_8.png){width=100%}
+![There seems to be a strong interactive effect between the timeliness of the previous bus and the semester, as there is a large jump in arrival delay between the first and second semesters for "cancelled" previous buses. The cancelled trips of the bus prior are associated with a much higher arrival delay in the first semester compared to the second semester that may be worth further exploration. For the rest of the variables, there does not seem to be a significant interactive effect with semester on arrival delay. However, there are some variations in the distributions of arrival delay between the weather conditions when controlled for semester, which may be interesting to confirm in a statistical analysis. Another interesting observation is that there were only trainee driver observations in the first semester, so controlling for trainee drivers will be important when performing statistical analysis between arrival delay and semester.](charts/plot_8.png){width=100%}
 
-Grouping by previous_bus categories and semester, I noticed that there were only two trips that were cancalled for the bus prior in the first semester, so the much higher arrival delay associated with cancelled trips in the first semester may not be a significant finding, but rather a result of sampling variability from the small sample size. In addition, the sample size for late and cancelled trips for the bus prior when grouped by semester are quite small, so performing statistical analysis on these groups may not be appropriate.
+Grouping by `previous_bus` categories and `semester`, I noticed that there were only two trips that were cancalled for the bus prior in the first semester, so the much higher arrival delay associated with cancelled trips in the first semester may not be a significant finding, but rather a result of sampling variability from the small sample size. In addition, the sample size for late and cancelled trips for the bus prior when grouped by semester are quite small, so performing statistical analysis on these groups may not be appropriate.
 ```{r}
 #| echo: false
 #| warning: false

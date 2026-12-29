@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Data Profiling and Cleaning – Morning Bus Arrival Delay Analysis</title>
+<title>Data Profiling and Cleaning – Route 25 Bus Arrival Delay Analysis</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -105,7 +105,7 @@ ul.task-list li input[type="checkbox"] {
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
-      <a href="./">Morning Bus Arrival Delay Analysis</a> 
+      <a href="./">Route 25 Bus Arrival Delay Analysis</a> 
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -360,7 +360,7 @@ After profiling the dataset, I performed data cleaning to ensure that the datase
 <ul>
 <li>Trimmed whitespace in the start and end of all values</li>
 <li>Converted <strong>“NA”</strong> strings to actual <strong>NA</strong> values</li>
-<li>Excluded a cancelled trip as only one was cancelled and it would have caused issues in data wrangling and analysis</li>
+<li>Excluded a cancelled trip as only one was cancelled and it contained almost no data</li>
 <li>Converted attributes to their correct data type</li>
 <li>Added two columns (<code>delay_minutes</code> and <code>semester</code>) that would be important for analysis</li>
 <li>Renamed <strong>“canceled”</strong> values to the Canadian spelling of <strong>“cancelled”</strong> in the <code>previous_bus</code> variable</li>

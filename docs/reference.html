@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>References – Morning Bus Arrival Delay Analysis</title>
+<title>References – Route 25 Bus Arrival Delay Analysis</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -104,7 +104,7 @@ ul.task-list li input[type="checkbox"] {
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
-      <a href="./">Morning Bus Arrival Delay Analysis</a> 
+      <a href="./">Route 25 Bus Arrival Delay Analysis</a> 
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -211,14 +211,14 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>This project was built in <strong>R</strong>, rendered as an interactive website using <strong>Quarto</strong> (with <strong>Shinylive</strong> for embedding the interactive distribution profiling app), and published on <strong>GitHub Pages</strong>. Below are the packages used at each stage of the analysis.</p>
+<p>This project was built in <strong>R</strong>, rendered as an interactive website using <strong>Quarto</strong> (with <strong>Shinylive</strong> for embedding the interactive distribution profiling app), and published on <strong>GitHub Pages</strong>. Below are the packages used.</p>
 <section id="data-wrangling-cleaning" class="level3">
 <h3 class="anchored" data-anchor-id="data-wrangling-cleaning">Data Wrangling &amp; Cleaning</h3>
 <ul>
 <li><strong><code>arrow</code></strong> – Fast reading and writing of CSV files.</li>
 <li><strong><code>dplyr</code></strong> – Data manipulation, filtering, recoding, and summarizing.</li>
 <li><strong><code>stringr</code></strong> – String cleaning and text standardization.</li>
-<li><strong><code>purrr</code></strong> – Iterating over each column for profiling checks.</li>
+<li><strong><code>purrr</code></strong> – Mapping over each column for profiling checks.</li>
 <li><strong><code>hms</code></strong> – Parsing and handling time-of-day (<code>HH:MM</code>) values.</li>
 <li><strong><code>naniar</code></strong> – Exploring and visualizing missing data patterns.</li>
 </ul>
