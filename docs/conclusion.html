@@ -36,7 +36,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./limitations.html" rel="next">
+<link href="./reference.html" rel="next">
 <link href="./statistical_prediction.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -130,13 +130,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./data_profiling.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Initial Data Profiling</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./data_cleaning.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Data Cleaning</span></a>
+ <span class="menu-text">Data Profiling and Cleaning</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -175,12 +169,6 @@ ul.task-list li input[type="checkbox"] {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./limitations.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Limitations</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="./reference.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">References</span></a>
   </div>
@@ -195,13 +183,10 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#the-dataset" id="toc-the-dataset" class="nav-link active" data-scroll-target="#the-dataset">The Dataset</a></li>
-  <li><a href="#dataset-information" id="toc-dataset-information" class="nav-link" data-scroll-target="#dataset-information">Dataset Information</a></li>
-  <li><a href="#impact-and-utility" id="toc-impact-and-utility" class="nav-link" data-scroll-target="#impact-and-utility">Impact and Utility</a>
-  <ul class="collapse">
-  <li><a href="#todo-research-question-1" id="toc-todo-research-question-1" class="nav-link" data-scroll-target="#todo-research-question-1">TODO: Research Question 1</a></li>
-  <li><a href="#todo-research-question-2" id="toc-todo-research-question-2" class="nav-link" data-scroll-target="#todo-research-question-2">TODO: Research Question 2</a></li>
-  </ul></li>
+  <li><a href="#key-findings" id="toc-key-findings" class="nav-link active" data-scroll-target="#key-findings">Key Findings</a></li>
+  <li><a href="#final-takeaway" id="toc-final-takeaway" class="nav-link" data-scroll-target="#final-takeaway">Final Takeaway</a></li>
+  <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations">Limitations</a></li>
+  <li><a href="#future-direction" id="toc-future-direction" class="nav-link" data-scroll-target="#future-direction">Future Direction</a></li>
   </ul>
 </nav>
     </div>
@@ -227,76 +212,37 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>TODO: 2–3 sentences framing the “hook” (the top of the Martini stem). What does the raw/unfiltered data seem to say at first glance, and why is that first impression misleading or incomplete? This sets up the central tension your guided narrative will resolve before handing control over to the reader.</p>
-<p>TODO: 2–3 sentences describing what dataset you’re using and how the Martini Glass structure unfolds (e.g., “This project explores X to uncover Y, beginning with a tightly guided, author-driven walkthrough of key findings along the stem before opening up into an interactive exploration tool at the bowl where you can test your own questions”).</p>
-<section id="the-dataset" class="level2">
-<h2 class="anchored" data-anchor-id="the-dataset">The Dataset</h2>
-<p>TODO: 1 short paragraph. Where did this data come from, what does it capture, and over what scope/time window?</p>
-<p>TODO: List out the 2–4 attributes that matter most to your story, in the same style as below. Group them by theme if it helps (e.g.&nbsp;“Spatial attributes” vs.&nbsp;“Engineered/derived attributes”).</p>
-<p><strong>field_name_1:</strong> What it measures and why it matters to the story.</p>
-<p><strong>field_name_2:</strong> What it measures and why it matters to the story.</p>
-<p><strong>field_name_3:</strong> What it measures and why it matters to the story.</p>
+<section id="key-findings" class="level2">
+<h2 class="anchored" data-anchor-id="key-findings">Key Findings</h2>
+<p style="margin-bottom: 0;">
+Considering only the Route 25 bus to UBC at the scheduled 6:12 AM slot at the nearest bus stop to my house, the key findings of this project are:
+</p>
+<ul>
+<li>There is <strong>no statistically significant difference or relationship</strong> in arrival delay between clear and rainy days, the timeliness of the previous bus, the number of people on the bus at arrival, and whether it was Monday, Wednesday or Thursday.</li>
+<li>However, there is a <strong>statistically significant difference</strong> in arrival delay between trainee drivers and non-trainee drivers, in addition to the first and second semester even after applying the Bonferroni correction and controlling for observed confounders. Trainee drivers tend to have a higher arrival delay than non-trainee drivers (~3.5 min higher on average), and the first semester tends to have a higher arrival delay than the second semester (~1.5 min higher on average). This significance is further supported by the results of the random forest model which shows that whether the driver is a trainee and the semester are the most important variables in predicting arrival delay.</li>
+<li>From the <strong>95% prediction interval</strong> of arrival delay using the full and second-semester only samples, 95% of all future bus arrivals are expected to be between -3.5 and 4.2 minutes (6:09 AM - 6:16 AM) for the full sample and between -3 and 0.125 minutes (6:09 AM - 6:12 AM) for the second-semester only sample.</li>
+</ul>
 </section>
-<section id="dataset-information" class="level2">
-<h2 class="anchored" data-anchor-id="dataset-information">Dataset Information</h2>
-<p><strong>Dataset:</strong> TODO — dataset name</p>
-<p><strong>Source:</strong> TODO — organization/provider</p>
-<p><strong>URL:</strong> TODO — link to raw data</p>
-<p><strong>License:</strong> TODO</p>
-<p><strong>Date Accessed:</strong> TODO</p>
-<p><strong>Time Period:</strong> TODO</p>
-<p>TODO: List out all attributes in the dataset</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 23%">
-<col style="width: 23%">
-<col style="width: 23%">
-<col style="width: 29%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Attribute Name</th>
-<th style="text-align: left;">Attribute Type</th>
-<th style="text-align: left;">Data Semantics</th>
-<th style="text-align: center;">Cardinality</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><strong>TODO</strong></td>
-<td style="text-align: left;">Quantitative / Categorical (Nominal/Ordinal)</td>
-<td style="text-align: left;">TODO description</td>
-<td style="text-align: center;">TODO</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>TODO</strong></td>
-<td style="text-align: left;">Quantitative / Categorical (Nominal/Ordinal)</td>
-<td style="text-align: left;">TODO description</td>
-<td style="text-align: center;">TODO</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>TODO</strong></td>
-<td style="text-align: left;">Quantitative / Categorical (Nominal/Ordinal)</td>
-<td style="text-align: left;">TODO description</td>
-<td style="text-align: center;">TODO</td>
-</tr>
-</tbody>
-</table>
+<section id="final-takeaway" class="level2">
+<h2 class="anchored" data-anchor-id="final-takeaway">Final Takeaway</h2>
+<p>Across the recorded trips, arrival delay for the Route 25 bus to UBC at the scheduled 6:12 AM slot at the nearest bus stop to my house is driven primarily by <strong>semester</strong> and <strong>whether the driver is a trainee</strong>, with <strong>trainee drivers</strong> and the <strong>first semester</strong> being associated with higher arrival delays. This may be the case because trainee drivers may not have the same level of experience as non-trainee drivers, so they may not drive as efficiently, and the difference in schedule of the bus prior between the semesters may also influence arrival times. In contrast, other factors such as weather, the timeliness of the previous bus, the number of people on the bus at arrival, and whether it was Monday, Wednesday or Thursday <strong>do not appear to be significantly associated</strong> with arrival delay. Based on the modified second semester schedule, it would be ideal to arrive at least <strong>3 minutes early (by 6:09 AM)</strong>, as approximately <strong>95% of future buses</strong> are expected to arrive between <strong>6:09 AM and 6:12 AM</strong>.</p>
 </section>
-<section id="impact-and-utility" class="level2">
-<h2 class="anchored" data-anchor-id="impact-and-utility">Impact and Utility</h2>
-<p>TODO: 1–2 sentences on who benefits from this analysis and why (e.g.&nbsp;planners, analysts, decision-makers in your domain).</p>
-<p>To guide the reader down the stem of the Martini structure, this story addresses the following questions before opening up to free exploration:</p>
-<section id="todo-research-question-1" class="level3">
-<h3 class="anchored" data-anchor-id="todo-research-question-1">TODO: Research Question 1</h3>
-<p>TODO: 2–3 sentences previewing what section 1 (chart1) will reveal.</p>
+<section id="limitations" class="level2">
+<h2 class="anchored" data-anchor-id="limitations">Limitations</h2>
+<p style="margin-bottom: 0;">
+The main limitations of this project are:
+</p>
+<ul>
+<li>The <strong>small sample size</strong>, especially for different categories of categorical variables, such as weather, reducing the strength and the types of analyses that could be done.</li>
+<li>The <strong>manual data collection</strong> process and the <strong>subjective nature</strong> of some variables, such as weather, which introduces human error and potential bias into the dataset.</li>
+<li>There are many <strong>unobserved confounding variables</strong> that could affect arrival delay, such as traffic conditions, which were not collected in this project.</li>
+</ul>
 </section>
-<section id="todo-research-question-2" class="level3">
-<h3 class="anchored" data-anchor-id="todo-research-question-2">TODO: Research Question 2</h3>
-<p>TODO: 2–3 sentences previewing what section 2 (chart2) will reveal.</p>
+<section id="future-direction" class="level2">
+<h2 class="anchored" data-anchor-id="future-direction">Future Direction</h2>
+<p>If I were to continue this project, I would <strong>collect a larger sample size</strong>, especially with the new second semester schedule of the bus prior and increased resolution of the weather variable (i.e.&nbsp;light rain), which would allow for a more robust analysis of arrival delay. In addition, I would like to <strong>start tracking the date of recording</strong>, allowing for temporal analysis of arrival delay. Another point of interest is to <strong>collect more data on different variables</strong> that could be used for prediction, such as the model of the bus and the time the bus left the terminal, to enable meaningful predictive analysis. Finally, if possible, I would like to <strong>explore potential automation of data collection</strong>, such as the weather variable, to reduce human error and bias and to save time.</p>
 
 
-</section>
 </section>
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
@@ -783,8 +729,8 @@ ul.task-list li input[type="checkbox"] {
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./limitations.html" class="pagination-link" aria-label="Limitations">
-        <span class="nav-page-text">Limitations</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./reference.html" class="pagination-link" aria-label="References">
+        <span class="nav-page-text">References</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

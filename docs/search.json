@@ -82,7 +82,7 @@
     "href": "conclusion.html",
     "title": "Conclusion",
     "section": "",
-    "text": "TODO: 2–3 sentences framing the “hook” (the top of the Martini stem). What does the raw/unfiltered data seem to say at first glance, and why is that first impression misleading or incomplete? This sets up the central tension your guided narrative will resolve before handing control over to the reader.\nTODO: 2–3 sentences describing what dataset you’re using and how the Martini Glass structure unfolds (e.g., “This project explores X to uncover Y, beginning with a tightly guided, author-driven walkthrough of key findings along the stem before opening up into an interactive exploration tool at the bowl where you can test your own questions”).",
+    "text": "Considering only the Route 25 bus to UBC at the scheduled 6:12 AM slot at the nearest bus stop to my house, the key findings of this project are:\n\n\nThere is no statistically significant difference or relationship in arrival delay between clear and rainy days, the timeliness of the previous bus, the number of people on the bus at arrival, and whether it was Monday, Wednesday or Thursday.\nHowever, there is a statistically significant difference in arrival delay between trainee drivers and non-trainee drivers, in addition to the first and second semester even after applying the Bonferroni correction and controlling for observed confounders. Trainee drivers tend to have a higher arrival delay than non-trainee drivers (~3.5 min higher on average), and the first semester tends to have a higher arrival delay than the second semester (~1.5 min higher on average). This significance is further supported by the results of the random forest model which shows that whether the driver is a trainee and the semester are the most important variables in predicting arrival delay.\nFrom the 95% prediction interval of arrival delay using the full and second-semester only samples, 95% of all future bus arrivals are expected to be between -3.5 and 4.2 minutes (6:09 AM - 6:16 AM) for the full sample and between -3 and 0.125 minutes (6:09 AM - 6:12 AM) for the second-semester only sample.",
     "crumbs": [
       "Conclusion"
     ]
@@ -463,6 +463,66 @@
     "text": "This project was built in R, rendered as an interactive website using Quarto (with Shinylive for embedding the interactive distribution profiling app), and published on GitHub Pages. Below are the packages used at each stage of the analysis.\n\n\n\ndplyr – Summary statistics and grouping checks.\npurrr – Functional iteration across columns for programmatic audits.\ncli – Clean, formatted command-line diagnostic output.\nquarto – Rendering programmatic outputs within Quarto documents.\nfansi – Handling ANSI-colored text output inside reports.\n\n\n\n\n\ndplyr – Reactive data filtering and preparation.\nggplot2 – Constructing distribution visualizations.\nshiny – Building the interactive web application framework.\nbslib – Modern Bootstrap theming and layout components.\nhrbrthemes – Clean, typography-focused ggplot2 themes.\nggiraph – Adding interactive tooltips and hover effects to ggplot2 charts.\n\n\n\n\n\ndplyr – Data manipulation, filtering, recoding, and summarizing.\nstringr – String cleaning and text standardization.\nhms – Parsing and handling time-of-day (HH:MM) values.\narrow – Reading and writing efficient columnar data files (e.g., Parquet).\nnaniar – Exploring and visualizing missing data patterns.\n\n\n\n\n\narrow – Loading cleaned datasets.\ndplyr – Data subsetting and feature preparation.\nggplot2 – Static visual exploration.\nGGally – Pairwise correlation and scatter/matrix plots (ggpairs, ggduo).\nrandomForest – Fitting the random forest model for %IncMSE variable importance verification.\nstats (base R) – Non-parametric hypothesis tests (wilcox.test, kruskal.test, cor.test), Bonferroni correction (p.adjust), and empirical prediction intervals (quantile).\n\n\n\n\n\nreadr – Reading CSV data files (read_csv).\nknitr – Dynamic report generation and table creation (kable).\nkableExtra – Formatting and styling HTML summary tables.",
     "crumbs": [
       "References"
+    ]
+  },
+  {
+    "objectID": "conclusion.html#final-takeaway",
+    "href": "conclusion.html#final-takeaway",
+    "title": "Conclusion",
+    "section": "Final Takeaway",
+    "text": "Final Takeaway\nAcross the recorded trips, arrival delay for the Route 25 bus to UBC at the scheduled 6:12 AM slot at the nearest bus stop to my house is driven primarily by semester and whether the driver is a trainee, with trainee drivers and the first semester being associated with higher arrival delays. This may be the case because trainee drivers may not have the same level of experience as non-trainee drivers, so they may not drive as efficiently, and the difference in schedule of the bus prior between the semesters may also influence arrival times. In contrast, other factors such as weather, the timeliness of the previous bus, the number of people on the bus at arrival, and whether it was Monday, Wednesday or Thursday do not appear to be significantly associated with arrival delay. Based on the modified second semester schedule, it would be ideal to arrive at least 3 minutes early (by 6:09 AM), as approximately 95% of future buses are expected to arrive between 6:09 AM and 6:12 AM.",
+    "crumbs": [
+      "Conclusion"
+    ]
+  },
+  {
+    "objectID": "conclusion.html#limitations",
+    "href": "conclusion.html#limitations",
+    "title": "Conclusion",
+    "section": "Limitations",
+    "text": "Limitations\n\nThe main limitations of this project are:\n\n\nThe small sample size, especially for different categories of categorical variables, such as weather, reducing the strength and the types of analyses that could be done.\nThe manual data collection process and the subjective nature of some variables, such as weather, which introduces human error and potential bias into the dataset.\nThere are many unobserved confounding variables that could affect arrival delay, such as traffic conditions, which were not collected in this project.",
+    "crumbs": [
+      "Conclusion"
+    ]
+  },
+  {
+    "objectID": "conclusion.html#future-direction",
+    "href": "conclusion.html#future-direction",
+    "title": "Conclusion",
+    "section": "Future Direction",
+    "text": "Future Direction\nIf I were to continue this project, I would collect a larger sample size, especially with the new second semester schedule of the bus prior and increased resolution of the weather variable (i.e. light rain), which would allow for a more robust analysis of arrival delay. In addition, I would like to start tracking the date of recording, allowing for temporal analysis of arrival delay. Another point of interest is to collect more data on different variables that could be used for prediction, such as the model of the bus and the time the bus left the terminal, to enable meaningful predictive analysis. Finally, if possible, I would like to explore potential automation of data collection, such as the weather variable, to reduce human error and bias and to save time.",
+    "crumbs": [
+      "Conclusion"
+    ]
+  },
+  {
+    "objectID": "conclusion.html#limitations-1",
+    "href": "conclusion.html#limitations-1",
+    "title": "Conclusion",
+    "section": "Limitations",
+    "text": "Limitations\n\nThe main limitations of this project are:\n\n\nThe small sample size, especially for different categories of categorical variables, such as weather, reducing the strength and the types of analyses that could be done.\nThe manual data collection process and the subjective nature of some variables, such as weather, which introduces human error and potential bias into the dataset.\nThere are many unobserved confounding variables that could affect arrival delay, such as traffic conditions, which were not collected in this project.",
+    "crumbs": [
+      "Conclusion"
+    ]
+  },
+  {
+    "objectID": "conclusion.html#key-findings",
+    "href": "conclusion.html#key-findings",
+    "title": "Conclusion",
+    "section": "",
+    "text": "Considering only the Route 25 bus to UBC at the scheduled 6:12 AM slot at the nearest bus stop to my house, the key findings of this project are:\n\n\nThere is no statistically significant difference or relationship in arrival delay between clear and rainy days, the timeliness of the previous bus, the number of people on the bus at arrival, and whether it was Monday, Wednesday or Thursday.\nHowever, there is a statistically significant difference in arrival delay between trainee drivers and non-trainee drivers, in addition to the first and second semester even after applying the Bonferroni correction and controlling for observed confounders. Trainee drivers tend to have a higher arrival delay than non-trainee drivers (~3.5 min higher on average), and the first semester tends to have a higher arrival delay than the second semester (~1.5 min higher on average). This significance is further supported by the results of the random forest model which shows that whether the driver is a trainee and the semester are the most important variables in predicting arrival delay.\nFrom the 95% prediction interval of arrival delay using the full and second-semester only samples, 95% of all future bus arrivals are expected to be between -3.5 and 4.2 minutes (6:09 AM - 6:16 AM) for the full sample and between -3 and 0.125 minutes (6:09 AM - 6:12 AM) for the second-semester only sample.",
+    "crumbs": [
+      "Conclusion"
+    ]
+  },
+  {
+    "objectID": "conclusion.html#final-takeaway-1",
+    "href": "conclusion.html#final-takeaway-1",
+    "title": "Conclusion",
+    "section": "Final Takeaway",
+    "text": "Final Takeaway\nAcross the recorded trips, arrival delay is driven primarily by semester and whether the driver is a trainee, with trainee drivers and the first semester being associated with higher arrival delays. This may be the case because trainee drivers may not have the same level of experience as non-trainee drivers, so they may not drive as efficiently, and the difference in schedule of the bus prior between the semesters may also influence arrival times. In contrast, other factors such as weather, the timeliness of the previous bus, the number of people on the bus at arrival, and whether it was Monday, Wednesday or Thursday do not appear to be significantly associated with arrival delay. Based on the modified second semester schedule, it would be ideal to arrive at least 3 minutes early (by 6:09 AM), as approximately 95% of future buses are expected to arrive between 6:09 AM and 6:12 AM.",
+    "crumbs": [
+      "Conclusion"
     ]
   }
 ]

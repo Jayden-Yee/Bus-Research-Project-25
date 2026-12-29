@@ -2,55 +2,22 @@
 title: "Conclusion"
 ---
 
-TODO: 2–3 sentences framing the "hook" (the top of the Martini stem). What does the raw/unfiltered data seem to say at first glance, and why is that first impression misleading or incomplete? This sets up the central tension your guided narrative will resolve before handing control over to the reader.
+## Key Findings
+<p style="margin-bottom: 0;">Considering only the Route 25 bus to UBC at the scheduled 6:12 AM slot at the nearest bus stop to my house, the key findings of this project are:</p>
+- There is **no statistically significant difference or relationship** in arrival delay between clear and rainy days, the timeliness of the previous bus, the number of people on the bus at arrival, and whether it was Monday, Wednesday or Thursday.
+- However, there is a **statistically significant difference** in arrival delay between trainee drivers and non-trainee drivers, in addition to the first and second semester even after applying the Bonferroni correction and controlling for observed confounders. Trainee drivers tend to have a higher arrival delay than non-trainee drivers (~3.5 min higher on average), and the first semester tends to have a higher arrival delay than the second semester (~1.5 min higher on average). This significance is further supported by the results of the random forest model which shows that whether the driver is a trainee and the semester are the most important variables in predicting arrival delay.
+- From the **95% prediction interval** of arrival delay using the full and second-semester only samples, 95% of all future bus arrivals are expected to be between -3.5 and 4.2 minutes (6:09 AM - 6:16 AM) for the full sample and between -3 and 0.125 minutes (6:09 AM - 6:12 AM) for the second-semester only sample.
 
-TODO: 2–3 sentences describing what dataset you're using and how the Martini Glass structure unfolds (e.g., "This project explores X to uncover Y, beginning with a tightly guided, author-driven walkthrough of key findings along the stem before opening up into an interactive exploration tool at the bowl where you can test your own questions").
-
-## The Dataset
-
-TODO: 1 short paragraph. Where did this data come from, what does it capture, and over what scope/time window?
-
-TODO: List out the 2–4 attributes that matter most to your story, in the same style as below. Group them by theme if it helps (e.g. "Spatial attributes" vs. "Engineered/derived attributes").
-
-**field_name_1:** What it measures and why it matters to the story.
-
-**field_name_2:** What it measures and why it matters to the story.
-
-**field_name_3:** What it measures and why it matters to the story.
-
-## Dataset Information
-
-**Dataset:** TODO — dataset name
-
-**Source:** TODO — organization/provider
-
-**URL:** TODO — link to raw data
-
-**License:** TODO
-
-**Date Accessed:** TODO
-
-**Time Period:** TODO
-
-TODO: List out all attributes in the dataset
-
-| Attribute Name | Attribute Type | Data Semantics | Cardinality |
-| :--- | :--- | :--- | :---: |
-| **TODO** | Quantitative / Categorical (Nominal/Ordinal) | TODO description | TODO |
-| **TODO** | Quantitative / Categorical (Nominal/Ordinal) | TODO description | TODO |
-| **TODO** | Quantitative / Categorical (Nominal/Ordinal) | TODO description | TODO |
+## Final Takeaway
+Across the recorded trips, arrival delay for the Route 25 bus to UBC at the scheduled 6:12 AM slot at the nearest bus stop to my house is driven primarily by **semester** and **whether the driver is a trainee**, with **trainee drivers** and the **first semester** being associated with higher arrival delays. This may be the case because trainee drivers may not have the same level of experience as non-trainee drivers, so they may not drive as efficiently, and the difference in schedule of the bus prior between the semesters may also influence arrival times. In contrast, other factors such as weather, the timeliness of the previous bus, the number of people on the bus at arrival, and whether it was Monday, Wednesday or Thursday **do not appear to be significantly associated** with arrival delay. Based on the modified second semester schedule, it would be ideal to arrive at least **3 minutes early (by 6:09 AM)**, as approximately **95% of future buses** are expected to arrive between **6:09 AM and 6:12 AM**.
 
 
-## Impact and Utility
+## Limitations
+<p style="margin-bottom: 0;">The main limitations of this project are:</p>
 
-TODO: 1–2 sentences on who benefits from this analysis and why (e.g. planners, analysts, decision-makers in your domain).
+- The **small sample size**, especially for different categories of categorical variables, such as weather, reducing the strength and the types of analyses that could be done.
+- The **manual data collection** process and the **subjective nature** of some variables, such as weather, which introduces human error and potential bias into the dataset.
+- There are many **unobserved confounding variables** that could affect arrival delay, such as traffic conditions, which were not collected in this project.
 
-To guide the reader down the stem of the Martini structure, this story addresses the following questions before opening up to free exploration:
-
-### TODO: Research Question 1
-
-TODO: 2–3 sentences previewing what section 1 (chart1) will reveal.
-
-### TODO: Research Question 2
-
-TODO: 2–3 sentences previewing what section 2 (chart2) will reveal.
+## Future Direction
+If I were to continue this project, I would **collect a larger sample size**, especially with the new second semester schedule of the bus prior and increased resolution of the weather variable (i.e. light rain), which would allow for a more robust analysis of arrival delay. In addition, I would like to **start tracking the date of recording**, allowing for temporal analysis of arrival delay. Another point of interest is to **collect more data on different variables** that could be used for prediction, such as the model of the bus and the time the bus left the terminal, to enable meaningful predictive analysis. Finally, if possible, I would like to **explore potential automation of data collection**, such as the weather variable, to reduce human error and bias and to save time.
