@@ -36,7 +36,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./limitations.html" rel="prev">
+<link href="./conclusion.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -129,13 +129,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./data_profiling.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Initial Data Profiling</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./data_cleaning.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Data Cleaning</span></a>
+ <span class="menu-text">Data Profiling and Cleaning</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -174,12 +168,6 @@ ul.task-list li input[type="checkbox"] {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./limitations.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Limitations</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="./reference.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text">References</span></a>
   </div>
@@ -189,8 +177,17 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#data-wrangling-cleaning" id="toc-data-wrangling-cleaning" class="nav-link active" data-scroll-target="#data-wrangling-cleaning">Data Wrangling &amp; Cleaning</a></li>
+  <li><a href="#data-visualization-interactive-apps" id="toc-data-visualization-interactive-apps" class="nav-link" data-scroll-target="#data-visualization-interactive-apps">Data Visualization &amp; Interactive Apps</a></li>
+  <li><a href="#statistical-analysis" id="toc-statistical-analysis" class="nav-link" data-scroll-target="#statistical-analysis">Statistical Analysis</a></li>
+  <li><a href="#formatting-rendering" id="toc-formatting-rendering" class="nav-link" data-scroll-target="#formatting-rendering">Formatting &amp; Rendering</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -214,8 +211,48 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<p>This project was built in <strong>R</strong>, rendered as an interactive website using <strong>Quarto</strong> (with <strong>Shinylive</strong> for embedding the interactive distribution profiling app), and published on <strong>GitHub Pages</strong>. Below are the packages used at each stage of the analysis.</p>
+<section id="data-wrangling-cleaning" class="level3">
+<h3 class="anchored" data-anchor-id="data-wrangling-cleaning">Data Wrangling &amp; Cleaning</h3>
+<ul>
+<li><strong><code>arrow</code></strong> – Fast reading and writing of CSV files.</li>
+<li><strong><code>dplyr</code></strong> – Data manipulation, filtering, recoding, and summarizing.</li>
+<li><strong><code>stringr</code></strong> – String cleaning and text standardization.</li>
+<li><strong><code>purrr</code></strong> – Iterating over each column for profiling checks.</li>
+<li><strong><code>hms</code></strong> – Parsing and handling time-of-day (<code>HH:MM</code>) values.</li>
+<li><strong><code>naniar</code></strong> – Exploring and visualizing missing data patterns.</li>
+</ul>
+</section>
+<section id="data-visualization-interactive-apps" class="level3">
+<h3 class="anchored" data-anchor-id="data-visualization-interactive-apps">Data Visualization &amp; Interactive Apps</h3>
+<ul>
+<li><strong><code>ggplot2</code></strong> – Constructing visualizations.</li>
+<li><strong><code>GGally</code></strong> – Creating a multi-variable pairs plot of predictors against <code>delay_minutes</code></li>
+<li><strong><code>shiny</code></strong> – Building the interactive quantitative distribution profiling app.</li>
+<li><strong><code>bslib</code></strong> – Modern Bootstrap theming and layout components for Shiny apps.</li>
+<li><strong><code>hrbrthemes</code></strong> – Clean, typography-focused <code>ggplot2</code> themes.</li>
+<li><strong><code>ggiraph</code></strong> – Adding interactive tooltips and hover effects to <code>ggplot2</code> charts.</li>
+</ul>
+</section>
+<section id="statistical-analysis" class="level3">
+<h3 class="anchored" data-anchor-id="statistical-analysis">Statistical Analysis</h3>
+<ul>
+<li><strong><code>randomForest</code></strong> – Fitting the random forest model for variable importance verification.</li>
+<li><strong><code>stats</code></strong> <em>(base R)</em> – Non-parametric hypothesis tests (<code>wilcox.test</code>, <code>kruskal.test</code>, <code>cor.test</code>), Bonferroni correction (<code>p.adjust</code>), and empirical prediction intervals (<code>quantile</code>).</li>
+</ul>
+</section>
+<section id="formatting-rendering" class="level3">
+<h3 class="anchored" data-anchor-id="formatting-rendering">Formatting &amp; Rendering</h3>
+<ul>
+<li><strong><code>cli</code></strong> – Clean, formatted command-line diagnostic output.</li>
+<li><strong><code>quarto</code></strong> – Rendering programmatic outputs in a full report.</li>
+<li><strong><code>fansi</code></strong> – Handling ANSI-colored text output inside reports.</li>
+<li><strong><code>knitr</code></strong> – Dynamic table creation and rendering in Quarto.</li>
+<li><strong><code>kableExtra</code></strong> – Formatting and styling HTML tables.</li>
+</ul>
 
 
+</section>
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -696,8 +733,8 @@ ul.task-list li input[type="checkbox"] {
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="./limitations.html" class="pagination-link" aria-label="Limitations">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Limitations</span>
+      <a href="./conclusion.html" class="pagination-link" aria-label="Conclusion">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Conclusion</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

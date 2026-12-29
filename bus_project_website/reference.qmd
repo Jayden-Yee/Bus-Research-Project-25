@@ -1,3 +1,32 @@
 ---
 title: "References"
 ---
+
+This project was built in **R**, rendered as an interactive website using **Quarto** (with **Shinylive** for embedding the interactive distribution profiling app), and published on **GitHub Pages**. Below are the packages used at each stage of the analysis.
+
+### Data Wrangling & Cleaning
+- **`arrow`** – Fast reading and writing of CSV files.
+- **`dplyr`** – Data manipulation, filtering, recoding, and summarizing.
+- **`stringr`** – String cleaning and text standardization.
+- **`purrr`** – Iterating over each column for profiling checks.
+- **`hms`** – Parsing and handling time-of-day (`HH:MM`) values.
+- **`naniar`** – Exploring and visualizing missing data patterns.
+
+### Data Visualization & Interactive Apps
+- **`ggplot2`** – Constructing visualizations.
+- **`GGally`** – Creating a multi-variable pairs plot of predictors against `delay_minutes`
+- **`shiny`** – Building the interactive quantitative distribution profiling app.
+- **`bslib`** – Modern Bootstrap theming and layout components for Shiny apps.
+- **`hrbrthemes`** – Clean, typography-focused `ggplot2` themes.
+- **`ggiraph`** – Adding interactive tooltips and hover effects to `ggplot2` charts.
+
+### Statistical Analysis
+- **`randomForest`** – Fitting the random forest model for variable importance verification.
+- **`stats`** *(base R)* – Non-parametric hypothesis tests (`wilcox.test`, `kruskal.test`, `cor.test`), Bonferroni correction (`p.adjust`), and empirical prediction intervals (`quantile`).
+
+### Formatting & Rendering
+- **`cli`** – Clean, formatted command-line diagnostic output.
+- **`quarto`** – Rendering programmatic outputs in a full report.
+- **`fansi`** – Handling ANSI-colored text output inside reports.
+- **`knitr`** – Dynamic table creation and rendering in Quarto.
+- **`kableExtra`** – Formatting and styling HTML tables.

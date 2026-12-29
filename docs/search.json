@@ -228,7 +228,7 @@
     "href": "reference.html",
     "title": "References",
     "section": "",
-    "text": "Back to top",
+    "text": "This project was built in R, rendered as an interactive website using Quarto (with Shinylive for embedding the interactive distribution profiling app), and published on GitHub Pages. Below are the packages used at each stage of the analysis.\n\nData Wrangling & Cleaning\n\narrow – Fast reading and writing of CSV files.\ndplyr – Data manipulation, filtering, recoding, and summarizing.\nstringr – String cleaning and text standardization.\npurrr – Iterating over each column for profiling checks.\nhms – Parsing and handling time-of-day (HH:MM) values.\nnaniar – Exploring and visualizing missing data patterns.\n\n\n\nData Visualization & Interactive Apps\n\nggplot2 – Constructing visualizations.\nGGally – Creating a multi-variable pairs plot of predictors against delay_minutes\nshiny – Building the interactive quantitative distribution profiling app.\nbslib – Modern Bootstrap theming and layout components for Shiny apps.\nhrbrthemes – Clean, typography-focused ggplot2 themes.\nggiraph – Adding interactive tooltips and hover effects to ggplot2 charts.\n\n\n\nStatistical Analysis\n\nrandomForest – Fitting the random forest model for variable importance verification.\nstats (base R) – Non-parametric hypothesis tests (wilcox.test, kruskal.test, cor.test), Bonferroni correction (p.adjust), and empirical prediction intervals (quantile).\n\n\n\nFormatting & Rendering\n\ncli – Clean, formatted command-line diagnostic output.\nquarto – Rendering programmatic outputs in a full report.\nfansi – Handling ANSI-colored text output inside reports.\nknitr – Dynamic table creation and rendering in Quarto.\nkableExtra – Formatting and styling HTML tables.\n\n\n\n\n\n Back to top",
     "crumbs": [
       "References"
     ]
@@ -453,6 +453,16 @@
       "Data Analysis",
       "Statistical Modelling",
       "Prediction"
+    ]
+  },
+  {
+    "objectID": "reference.html#tools-packages",
+    "href": "reference.html#tools-packages",
+    "title": "References",
+    "section": "",
+    "text": "This project was built in R, rendered as an interactive website using Quarto (with Shinylive for embedding the interactive distribution profiling app), and published on GitHub Pages. Below are the packages used at each stage of the analysis.\n\n\n\ndplyr – Summary statistics and grouping checks.\npurrr – Functional iteration across columns for programmatic audits.\ncli – Clean, formatted command-line diagnostic output.\nquarto – Rendering programmatic outputs within Quarto documents.\nfansi – Handling ANSI-colored text output inside reports.\n\n\n\n\n\ndplyr – Reactive data filtering and preparation.\nggplot2 – Constructing distribution visualizations.\nshiny – Building the interactive web application framework.\nbslib – Modern Bootstrap theming and layout components.\nhrbrthemes – Clean, typography-focused ggplot2 themes.\nggiraph – Adding interactive tooltips and hover effects to ggplot2 charts.\n\n\n\n\n\ndplyr – Data manipulation, filtering, recoding, and summarizing.\nstringr – String cleaning and text standardization.\nhms – Parsing and handling time-of-day (HH:MM) values.\narrow – Reading and writing efficient columnar data files (e.g., Parquet).\nnaniar – Exploring and visualizing missing data patterns.\n\n\n\n\n\narrow – Loading cleaned datasets.\ndplyr – Data subsetting and feature preparation.\nggplot2 – Static visual exploration.\nGGally – Pairwise correlation and scatter/matrix plots (ggpairs, ggduo).\nrandomForest – Fitting the random forest model for %IncMSE variable importance verification.\nstats (base R) – Non-parametric hypothesis tests (wilcox.test, kruskal.test, cor.test), Bonferroni correction (p.adjust), and empirical prediction intervals (quantile).\n\n\n\n\n\nreadr – Reading CSV data files (read_csv).\nknitr – Dynamic report generation and table creation (kable).\nkableExtra – Formatting and styling HTML summary tables.",
+    "crumbs": [
+      "References"
     ]
   }
 ]

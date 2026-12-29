@@ -31,8 +31,6 @@ website:
 
       - text: "Conclusion"
         href: conclusion.qmd
-      - text: "Limitations"
-        href: limitations.qmd
       - text: "References"
         href: reference.qmd
 

@@ -7,10 +7,10 @@ execute:
 
 ```{r}
 #| echo: false
-library(readr)
+library(arrow)
 library(dplyr)
 
-bus_data_clean <- read_csv("../bus_data_files/data/bus_data_clean.csv", show_col_types = FALSE)
+bus_data_clean <- read_csv_arrow("../bus_data_files/data/bus_data_clean.csv")
 ```
 
 ## 95% Prediction Intervals for Future Arrival Delays

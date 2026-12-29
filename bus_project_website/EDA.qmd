@@ -33,10 +33,10 @@ Grouping by previous_bus categories and semester, I noticed that there were only
 ```{r}
 #| echo: false
 #| warning: false
-library(readr)
+library(arrow)
 library(knitr)
 
-my_table <- read_csv("../bus_data_files/output/table1.csv", show_col_types = FALSE)
+my_table <- read_csv_arrow("../bus_data_files/output/table1.csv")
 
 kable(my_table, align = "l")
 
@@ -46,10 +46,10 @@ Grouping by weather conditions and semester, the sample sizes are large enough t
 ```{r}
 #| echo: false
 #| warning: false
-library(readr)
+library(arrow)
 library(knitr)
 
-my_table <- read_csv("../bus_data_files/output/table2.csv", show_col_types = FALSE)
+my_table <- read_csv_arrow("../bus_data_files/output/table2.csv")
 
 kable(my_table, align = "l") 
 ```

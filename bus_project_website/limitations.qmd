@@ -1,5 +1,0 @@
----
-title: "Limitations"
----
-
-TODO: Address the limitations and trade-offs that were considered
