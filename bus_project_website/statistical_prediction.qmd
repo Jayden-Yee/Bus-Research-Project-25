@@ -13,6 +13,8 @@ library(dplyr)
 bus_data_clean <- read_csv_arrow("../bus_data_files/data/bus_data_clean.csv")
 ```
 
+Although trainee drivers and the semester are significantly associated with arrival delays, neither is practical for predicting when I should leave my house. Whether a driver is in training is unobservable before boarding, and the semester effect may be confounded by a schedule change for the previous bus. Instead, I construct a 95% prediction interval using only observed arrival delays to estimate a practical range of arrival times.
+
 ## 95% Prediction Intervals for Future Arrival Delays
 
 To estimate the expected range of future arrival delays for the Route 25 bus at the scheduled 6:12 AM time slot, I calculated the 95% prediction interval using the 2.5th and 97.5th percentiles with the sample collected.
